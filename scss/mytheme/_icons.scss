@@ -1,0 +1,241 @@
+// Mytheme Icons
+// Bootstrap Icons integration for navigation
+// ============================================================
+
+// Bootstrap Icons CDN (loaded in theme config)
+// Use Bootstrap Icons for: navigation, sidebar, action buttons
+// Keep Moodle default for: system icons, file types, activity icons
+
+// Icon Base
+.mytheme-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+
+    svg {
+        width: 100%;
+        height: 100%;
+        fill: currentColor;
+    }
+}
+
+// Icon Sizes
+.mytheme-icon--sm {
+    width: 16px;
+    height: 16px;
+}
+
+.mytheme-icon--lg {
+    width: 24px;
+    height: 24px;
+}
+
+.mytheme-icon--xl {
+    width: 32px;
+    height: 32px;
+}
+
+// Navigation Icons (Bootstrap Icons)
+.mytheme-nav-icon {
+    font-size: 20px;
+    line-height: 1;
+
+    &::before {
+        font-family: 'bootstrap-icons';
+    }
+
+    .icon {
+        margin: 0;
+        width: 20px;
+        height: 20px;
+        display: inline-block;
+    }
+}
+
+.mytheme-nav-icon-message {
+    &::before {
+        content: none;
+    }
+}
+
+// Common Navigation Icons
+.mytheme-icon-home::before {
+    content: "\f424";
+}
+
+.mytheme-icon-dashboard::before {
+    content: "\f3d1";
+}
+
+.mytheme-icon-courses::before {
+    content: "\f5dc";
+}
+
+.mytheme-icon-calendar::before {
+    content: "\f1f5";
+}
+
+.mytheme-icon-files::before {
+    content: "\f3c2";
+}
+
+.mytheme-icon-settings::before {
+    content: "\f3e5";
+}
+
+.mytheme-icon-users::before {
+    content: "\f4d3";
+}
+
+.mytheme-icon-grades::before {
+    content: "\f292";
+}
+
+.mytheme-icon-reports::before {
+    content: "\f292";
+}
+
+// Action Icons
+.mytheme-icon-add::before {
+    content: "\f4fe";
+}
+
+.mytheme-icon-edit::before {
+    content: "\f4ca";
+}
+
+.mytheme-icon-delete::before {
+    content: "\f5de";
+}
+
+.mytheme-icon-search::before {
+    content: "\f52a";
+}
+
+.mytheme-icon-filter::before {
+    content: "\f3a3";
+}
+
+.mytheme-icon-sort::before {
+    content: "\f127";
+}
+
+.mytheme-icon-more::before {
+    content: "\f3dc";
+}
+
+.mytheme-icon-close::before {
+    content: "\f62a";
+}
+
+.mytheme-icon-check::before {
+    content: "\f26e";
+}
+
+// Status Icons
+.mytheme-icon-success::before {
+    content: "\f26b";
+    color: $mytheme-success;
+}
+
+.mytheme-icon-warning::before {
+    content: "\f33a";
+    color: $mytheme-warning;
+}
+
+.mytheme-icon-error::before {
+    content: "\f62a";
+    color: $mytheme-danger;
+}
+
+.mytheme-icon-info::before {
+    content: "\f430";
+    color: $mytheme-info;
+}
+
+// Notification Bell SVG Icon
+.mytheme-bell-svg {
+    width: 22px;
+    height: 22px;
+
+    path {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+}
+
+// Message Chat SVG Icon
+.mytheme-chat-svg {
+    width: 22px;
+    height: 22px;
+
+    path {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+}
+
+// Custom SVG Icons Inline
+.mytheme-svg-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    svg {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+// Override Moodle icon styles for nav icons
+.popover-region-toggle .icon,
+.nav-link .icon,
+.usermenu .icon {
+    margin: 0;
+    width: 20px;
+    height: 20px;
+}
+
+// Icon with badge
+.mytheme-icon-badge {
+    position: relative;
+    display: inline-flex;
+
+    .badge {
+        position: absolute;
+        top: -4px;
+        right: -4px;
+        min-width: 16px;
+        height: 16px;
+        padding: 0 4px;
+        font-size: 10px;
+        font-weight: $mytheme-font-weight-bold;
+        background: $mytheme-danger;
+        color: $mytheme-white;
+        border-radius: $mytheme-radius-full;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+// Activity Icons (Keep Moodle defaults)
+.activityiconcontainer {
+    // Use Moodle's activity icon styling
+    // No changes needed - keep default behavior
+}
+
+// File Type Icons (Keep Moodle defaults)
+.icon.filetype {
+    // Use Moodle's file type icon styling
+    // No changes needed - keep default behavior
+}

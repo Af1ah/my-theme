@@ -1,0 +1,107 @@
+{{!
+    @template block_myoverview/main
+    Mytheme override - RemUI-inspired my overview layout using core block_myoverview data/actions.
+}}
+<div id="block-myoverview-{{uniqid}}" class="block-myoverview block-cards mytheme-myoverview" data-region="myoverview">
+    <div role="search"
+        data-region="filter"
+        class="mytheme-myoverview-filter"
+        aria-label="{{#str}} aria:controls, block_myoverview {{/str}}">
+
+        <div class="mytheme-myoverview-filter-top">
+            {{#hascourseactions}}
+            <div class="mytheme-myoverview-actions d-none d-md-flex flex-wrap gap-2">
+                {{#courseactionurls}}
+                <form action="{{url}}" method="post">
+                    <button type="submit" class="{{class}}">{{label}}</button>
+                </form>
+                {{/courseactionurls}}
+            </div>
+            {{/hascourseactions}}
+
+            <div class="mytheme-myoverview-filter-controls">
+                {{> block_myoverview/nav-sort-selector }}
+                {{#displaydropdown}}
+                {{> block_myoverview/nav-display-selector }}
+                {{/displaydropdown}}
+            </div>
+
+            <div class="mytheme-myoverview-filter-search">
+                {{> block_myoverview/nav-search-widget }}
+            </div>
+        </div>
+
+        <div class="mytheme-myoverview-filter-bottom">
+            {{> block_myoverview/nav-grouping-selector }}
+        </div>
+    </div>
+
+    <div class="mytheme-myoverview-content">
+        {{> block_myoverview/courses-view }}
+    </div>
+
+    {{! Mobile FAB — floats above footer, reveals action buttons via dropdown }}
+    {{#hascourseactions}}
+    <div class="mytheme-actions-fab d-md-none">
+        <div class="dropup">
+            <button type="button"
+                class="btn mytheme-fab-trigger"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Course actions">
+                <i class="fa fa-plus" aria-hidden="true"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end mytheme-fab-menu">
+                {{#courseactionurls}}
+                <li>
+                    <form action="{{url}}" method="post" class="m-0">
+                        <button type="submit" class="dropdown-item">{{label}}</button>
+                    </form>
+                </li>
+                {{/courseactionurls}}
+            </ul>
+        </div>
+    </div>
+    {{/hascourseactions}}
+</div>
+{{#js}}
+require(
+[
+    'jquery',
+    'block_myoverview/main',
+],
+function(
+    $,
+    Main
+) {
+    var root = $('#block-myoverview-{{uniqid}}');
+    Main.init(root);
+
+    // Moodle's core view_nav.js updates data-grouping / data-display on the
+    // courses-view region but never touches the active class on the tab/option
+    // elements. A MutationObserver lets us react AFTER core JS runs (avoiding
+    // the hasClass('active') early-return guard that would skip course loading
+    // if we set the class before core's handler fires).
+    var coursesView = root.find('[data-region="courses-view"]')[0];
+    if (coursesView && window.MutationObserver) {
+        new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if (mutation.attributeName === 'data-grouping') {
+                    var val = coursesView.getAttribute('data-grouping');
+                    root.find('[data-filter="grouping"]')
+                        .removeClass('active').removeAttr('aria-current');
+                    root.find('[data-filter="grouping"][data-value="' + val + '"]')
+                        .addClass('active').attr('aria-current', 'true');
+                }
+                if (mutation.attributeName === 'data-display') {
+                    var disp = coursesView.getAttribute('data-display');
+                    root.find('[data-display-option]')
+                        .removeClass('active').removeAttr('aria-current');
+                    root.find('[data-display-option][data-value="' + disp + '"]')
+                        .addClass('active').attr('aria-current', 'true');
+                }
+            });
+        }).observe(coursesView, {attributes: true, attributeFilter: ['data-grouping', 'data-display']});
+    }
+});
+{{/js}}

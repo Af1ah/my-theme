@@ -1,0 +1,35 @@
+{{!
+    @template block_myoverview/nav-search-widget
+    Mytheme override - search field with solid icon and thin border.
+}}
+<div class="mytheme-myoverview-search">
+    <div id="searchform-auto-{{uniqid}}" class="d-flex align-items-center simplesearchform">
+        <div class="input-group searchbar w-100 mytheme-search-bar" role="search">
+            <label for="searchinput-{{uniqid}}" class="visually-hidden">
+                {{#str}} searchcourses, block_myoverview {{/str}}
+            </label>
+            <span class="input-group-text mytheme-search-prepend" aria-hidden="true">
+                <i class="fa fa-search fa-fw" aria-hidden="true"></i>
+            </span>
+            <input
+               type="text"
+               data-region="input"
+               data-action="search"
+               id="searchinput-{{uniqid}}"
+               class="form-control withclear"
+               placeholder="{{#str}} search, core {{/str}}"
+               name="search"
+               value=""
+               autocomplete="off"
+            >
+            <button
+                class="btn btn-clear d-none"
+                data-action="clearsearch"
+                type="button"
+            >
+               {{#pix}} e/cancel, core {{/pix}}
+                <span class="visually-hidden">{{#str}} clearsearch, core {{/str}}</span>
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,34 @@
+{{!
+    @template core/editswitch
+    Mytheme override — clean edit mode toggle matching navbar style.
+}}
+<form action="{{{legacyseturl}}}" method="post"
+    class="editmode-switch-form d-flex align-items-center ms-1"
+    title="{{#str}}editmode{{/str}}">
+    <label class="editmode-label me-2" for="{{uniqid}}-editingswitch">
+        {{#str}}editmode{{/str}}
+    </label>
+    <div class="editmode-toggle-wrap form-check form-switch mb-0">
+        <input type="checkbox"{{!
+            }} name="setmode"{{!
+            }}{{#checked}}{{!
+                }} checked{{!
+            }}{{/checked}}{{!
+            }} class="form-check-input editmode-toggle"{{!
+            }} id="{{uniqid}}-editingswitch"{{!
+            }} data-context="{{{pagecontextid}}}"{{!
+            }} data-pageurl="{{{pageurl}}}"{{!
+            }} role="switch"{{!
+            }} aria-label="{{#str}}editmode{{/str}}"{{!
+        }}>
+    </div>
+    <input type="hidden" name="sesskey" value="{{{sesskey}}}">
+    <input type="hidden" name="pageurl" value="{{{pageurl}}}">
+    <input type="hidden" name="context" value="{{{pagecontextid}}}">
+    <noscript><input type="submit" value="{{#str}}setmode, core{{/str}}"></noscript>
+</form>
+{{#js}}
+require(['core/edit_switch'], function(editSwitch) {
+    editSwitch.init('{{uniqid}}-editingswitch');
+});
+{{/js}}

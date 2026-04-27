@@ -1,0 +1,9 @@
+source ~/.nvm/nvm.sh
+nvm install 22.13.0
+nvm use 22.13.0
+
+cd /var/www/moodle
+npm install
+
+npx grunt amd --root=public/theme/mytheme
+npx grunt css --root=public/theme/mytheme

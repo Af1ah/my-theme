@@ -1,0 +1,795 @@
+// Mytheme Cards
+// Clay-style cards for dashboard, courses, and content
+// ============================================================
+
+// ── Generic .card (Moodle block cards, modal cards, etc.) ──
+.card {
+    background: $mytheme-white;
+    border: 1px solid $mytheme-light-gray;
+    border-radius: $mytheme-radius-lg;
+    box-shadow: $mytheme-shadow-md;
+
+    .card-header {
+        background: transparent;
+        border-bottom: 1px solid $mytheme-light-gray;
+        padding: $mytheme-spacing-md $mytheme-card-padding;
+    }
+
+    .card-body {
+        padding: $mytheme-card-padding;
+    }
+
+    .card-footer {
+        background: transparent;
+        border-top: 1px solid $mytheme-light-gray;
+        padding: $mytheme-spacing-md $mytheme-card-padding;
+    }
+}
+
+// On my-dashboard / my-courses, remove shadow — bg colour separates cards
+.pagelayout-mydashboard,
+.pagelayout-mycourses {
+    .card {
+        box-shadow: none;
+    }
+}
+
+// Block cards inherit .card + .block — prevent double shadow
+.block {
+    margin-bottom: $mytheme-spacing-lg;
+
+    &.card {
+        box-shadow: none;
+    }
+}
+
+.block_myoverview.block {
+    box-shadow: none;
+}
+
+.block-myoverview,
+.mytheme-myoverview {
+    .mytheme-myoverview-content {
+        width: 100%;
+    }
+
+    .mytheme-myoverview-actions {
+        form {
+            margin: 0;
+        }
+
+        .btn {
+            border-radius: $mytheme-radius-md;
+            padding: 0.7rem 1.25rem;
+            font-weight: $mytheme-font-weight-semibold;
+            box-shadow: none;
+        }
+
+        // "Manage courses" comes through as btn-outline-primary — make it read like a secondary outline action.
+        .btn-outline-primary {
+            --bs-btn-color: #{$mytheme-dark-gray};
+            --bs-btn-border-color: #{$mytheme-light-gray};
+            --bs-btn-hover-color: #{$mytheme-dark-gray};
+            --bs-btn-hover-bg: #{$mytheme-light-bg};
+            --bs-btn-hover-border-color: #{$mytheme-mid-gray};
+            --bs-btn-active-color: #{$mytheme-dark-gray};
+            --bs-btn-active-bg: #{$mytheme-light-gray};
+            --bs-btn-active-border-color: #{$mytheme-mid-gray};
+            color: $mytheme-dark-gray;
+            border-color: $mytheme-light-gray;
+            background: transparent;
+        }
+    }
+
+    .mytheme-myoverview-filter {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .mytheme-myoverview-filter-top {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .mytheme-myoverview-filter-bottom {
+        display: flex;
+        align-items: center;
+        overflow-x: auto;
+        padding-top: 0.25rem;
+    }
+
+    // ── Pill-style tab strip ───────────────────────────────────
+    .mytheme-myoverview-grouping {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        min-width: max-content;
+    }
+
+    .mytheme-filter-tab {
+        display: inline-flex;
+        align-items: center;
+        color: $mytheme-dark-gray;
+        font-weight: $mytheme-font-weight-medium;
+        padding: 0.4rem 1rem;
+        text-decoration: none;
+        white-space: nowrap;
+        border-radius: $mytheme-radius-full;
+        line-height: 1.4;
+        transition: color $mytheme-transition-fast, background $mytheme-transition-fast;
+
+        &:hover,
+        &:focus {
+            color: $mytheme-primary;
+            background: rgba($mytheme-primary, 0.08);
+            text-decoration: none;
+        }
+
+        &.active,
+        &[aria-current="true"] {
+            color: $mytheme-white;
+            font-weight: $mytheme-font-weight-semibold;
+            background: $mytheme-primary;
+        }
+    }
+
+    .mytheme-myoverview-filter-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-left: auto;
+        flex: 0 1 auto;
+        justify-content: flex-end;
+    }
+
+    .mytheme-myoverview-sort {
+        flex: 0 1 auto;
+        margin: 0;
+    }
+
+    .mytheme-myoverview-filter-search {
+        flex: 1 1 19rem;
+        min-width: 18rem;
+        max-width: 100%;
+        margin-left: auto;
+    }
+
+    .mytheme-myoverview-search {
+        margin: 0;
+    }
+
+    .mytheme-myoverview-sort .btn {
+        height: $mytheme-input-height;
+        display: inline-flex;
+        align-items: center;
+        white-space: nowrap;
+        border-color: $mytheme-light-gray;
+        background: $mytheme-white;
+        color: $mytheme-dark-gray;
+        font-weight: $mytheme-font-weight-medium;
+        border-radius: $mytheme-radius-full;
+        box-shadow: none;
+        padding: 0 1rem;
+    }
+
+    // Hide "Sort by" prefix label on mobile to save space
+    @include media-breakpoint-down(md) {
+        .mytheme-sort-prefix {
+            display: none;
+        }
+
+        .mytheme-myoverview-filter-top {
+            gap: 0.75rem;
+        }
+
+        .mytheme-myoverview-filter-controls {
+            order: 2;
+            margin-left: 0;
+        }
+
+        .mytheme-myoverview-filter-search {
+            order: 3;
+            flex: 1 1 100%;
+            min-width: 100%;
+            margin-left: 0;
+        }
+    }
+
+    @include media-breakpoint-down(sm) {
+        .mytheme-myoverview-filter-controls {
+            width: 100%;
+            justify-content: flex-end;
+        }
+
+        .mytheme-myoverview-sort .btn {
+            max-width: 100%;
+        }
+    }
+
+    .mytheme-sort-prefix {
+        margin-right: 0.3rem;
+        color: $mytheme-mid-gray;
+    }
+
+    // ── Search bar with icon inside + rounded shell ────────────
+    .mytheme-myoverview-search .mytheme-search-bar {
+        border: 1px solid $mytheme-light-gray;
+        border-radius: $mytheme-radius-full;
+        overflow: hidden;
+        background: $mytheme-white;
+        min-height: $mytheme-input-height;
+        transition: border-color $mytheme-transition-fast, box-shadow $mytheme-transition-fast;
+
+        .mytheme-search-prepend,
+        .form-control,
+        .btn-clear {
+            border: none;
+            box-shadow: none;
+            background: transparent;
+        }
+
+        .mytheme-search-prepend {
+            color: $mytheme-mid-gray;
+            padding: 0 0.25rem 0 1rem;
+            font-size: 0.8rem;
+        }
+
+        .form-control {
+            height: $mytheme-input-height;
+            padding-left: 0.35rem;
+            padding-right: 0.95rem;
+
+            &:focus {
+                box-shadow: none;
+                outline: none;
+            }
+        }
+
+        .btn-clear {
+            padding-right: 1rem;
+        }
+    }
+
+    // Highlight bar border on focus-within
+    .mytheme-myoverview-search .mytheme-search-bar:focus-within {
+        border-color: $mytheme-primary;
+        box-shadow: 0 0 0 0.2rem rgba($mytheme-primary, 0.12);
+    }
+
+    // Display-toggle container matches the same 44 px row height
+    .mytheme-myoverview-display {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.3rem;
+        height: $mytheme-input-height;
+        border: 1px solid $mytheme-light-gray;
+        border-radius: $mytheme-radius-full;
+        background: $mytheme-white;
+        box-sizing: border-box;
+        flex-shrink: 0;
+    }
+
+    // Inner icons: height = 44px − 2×0.3rem − 2×1px border ≈ 34px
+    .mytheme-display-option {
+        width: 34px;
+        height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        border-radius: $mytheme-radius-sm;
+        color: $mytheme-mid-gray;
+        text-decoration: none;
+        transition: all $mytheme-transition-fast;
+
+        &:hover,
+        &:focus {
+            color: $mytheme-primary;
+            background: rgba($mytheme-primary, 0.08);
+        }
+
+        &.active,
+        &[aria-current="true"] {
+            background: rgba($mytheme-primary, 0.12);
+            color: $mytheme-primary;
+        }
+    }
+
+    .mytheme-display-option[data-value="card"]::before,
+    .mytheme-display-option[data-value="list"]::before,
+    .mytheme-display-option[data-value="summary"]::before {
+        content: '';
+        display: block;
+        width: 16px;
+        height: 16px;
+        color: currentColor;
+    }
+
+    .mytheme-display-option[data-value="card"]::before {
+        border: 1.5px solid currentColor;
+        border-radius: 4px;
+        background:
+            linear-gradient(currentColor, currentColor) 50% 33% / 10px 1.5px no-repeat,
+            linear-gradient(currentColor, currentColor) 50% 67% / 10px 1.5px no-repeat,
+            linear-gradient(currentColor, currentColor) 33% 50% / 1.5px 10px no-repeat,
+            linear-gradient(currentColor, currentColor) 67% 50% / 1.5px 10px no-repeat;
+    }
+
+    .mytheme-display-option[data-value="list"]::before {
+        background:
+            linear-gradient(currentColor, currentColor) 50% 25% / 14px 1.5px no-repeat,
+            linear-gradient(currentColor, currentColor) 50% 50% / 14px 1.5px no-repeat,
+            linear-gradient(currentColor, currentColor) 50% 75% / 14px 1.5px no-repeat;
+    }
+
+    .mytheme-display-option[data-value="summary"]::before {
+        border-radius: 4px;
+        background:
+            linear-gradient(currentColor, currentColor) 0 25% / 4px 4px no-repeat,
+            linear-gradient(currentColor, currentColor) 100% 25% / 10px 1.5px no-repeat,
+            linear-gradient(currentColor, currentColor) 0 75% / 4px 4px no-repeat,
+            linear-gradient(currentColor, currentColor) 100% 75% / 10px 1.5px no-repeat;
+    }
+}
+
+// ── Course card grid wrapper ───────────────────────────────
+.mytheme-course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+
+    @include media-breakpoint-down(md) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include media-breakpoint-down(sm) {
+        grid-template-columns: 1fr;
+    }
+}
+
+// Keep legacy class working too
+.edw-course-card-grid {
+    @extend .mytheme-course-grid;
+}
+
+.pagelayout-mycourses {
+    #page-content,
+    #page.drawers .main-inner,
+    #region-main-box {
+        max-width: 1700px;
+    }
+
+    .block_myoverview {
+        width: 100%;
+    }
+
+    .block_myoverview > .card-header,
+    .block_myoverview .card-title,
+    .block_myoverview h3.card-title,
+    .block_myoverview [id^="instance-"][id$="-header"] {
+        display: none;
+    }
+
+    .block_myoverview > .card-body {
+        padding: 0;
+    }
+
+    .block_myoverview.card,
+    .block_myoverview > .card-body,
+    .block_myoverview > .card-footer {
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+    }
+
+    .block_myoverview > .card-body > .card-text.content {
+        margin-top: 0;
+    }
+}
+
+// ── Individual course card ─────────────────────────────────
+.mytheme-course-card,
+.dashboard-card {
+    border-radius: $mytheme-radius-lg;
+    border: 1px solid $mytheme-light-gray;
+    background: $mytheme-white;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.07);
+    transition: transform $mytheme-transition-base, box-shadow $mytheme-transition-base;
+    height: 100%;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 18px 42px rgba(15, 23, 42, 0.12);
+    }
+}
+
+// ── Course image banner ────────────────────────────────────
+.edw-course-img-wrapper,
+.dashboard-card-img {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: $mytheme-light-bg;
+    flex-shrink: 0;
+    overflow: hidden;
+
+    .view-course-url {
+        position: absolute;
+        inset: 0;
+        display: block;
+        z-index: 0;
+    }
+
+    .card-img-icons-wrapper {
+        position: relative;
+        z-index: 1;
+        justify-content: flex-end;
+        padding: 0.85rem;
+    }
+
+    // Favourite star icon
+    .coursefavouritebutton {
+        background: rgba($mytheme-white, 0.85);
+        border-radius: $mytheme-radius-full;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        transition: background $mytheme-transition-fast;
+
+        &:hover {
+            background: $mytheme-white;
+        }
+    }
+
+    .mytheme-hidden-badge {
+        background: rgba($mytheme-near-black, 0.55);
+        color: $mytheme-white;
+        border-radius: $mytheme-radius-sm;
+        padding: 3px 7px;
+        font-size: 11px;
+    }
+
+    // 3-dot action menu on image
+    .mytheme-card-action-menu {
+        position: absolute;
+        top: 0.85rem;
+        right: 0.85rem;
+        z-index: 2;
+
+        .dropdown-menu {
+            z-index: 1055;
+        }
+    }
+}
+
+// ── Card body — course info ────────────────────────────────
+.course-info-container {
+    padding: 1.25rem 1.2rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.85rem;
+    flex: 1;
+    min-height: 0;
+}
+
+// ── Category badge ─────────────────────────────────────────
+.mytheme-category-badge,
+.categoryname {
+    display: inline-block;
+    background: rgba($mytheme-primary, 0.08);
+    color: $mytheme-near-black;
+    font-size: 11px;
+    font-weight: $mytheme-font-weight-bold;
+    padding: 0.3rem 0.65rem;
+    border-radius: $mytheme-radius-full;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+// ── Shortname ──────────────────────────────────────────────
+.mytheme-shortname,
+.shortname {
+    font-size: $mytheme-font-size-sm;
+    color: $mytheme-mid-gray;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+// Category divider (pipe between category and shortname)
+.mytheme-cat-divider {
+    color: $mytheme-light-gray;
+    font-size: $mytheme-font-size-sm;
+}
+
+// ── Course name link ───────────────────────────────────────
+a.coursename,
+a.aalink.coursename {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    color: $mytheme-near-black;
+    font-size: 1.18rem;
+    font-weight: $mytheme-font-weight-semibold;
+    text-decoration: none;
+    line-height: 1.4;
+    word-break: break-word;
+
+    &:hover {
+        color: $mytheme-primary;
+    }
+}
+
+// ── Instructor row ─────────────────────────────────────────
+.mytheme-instructor-row {
+    margin-top: 0.1rem;
+
+    a {
+        text-decoration: none;
+    }
+}
+
+.mytheme-teacher-row {
+    margin-top: 0.15rem;
+    color: $mytheme-dark-gray;
+    min-height: 28px;
+}
+
+.mytheme-teacher-icon {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba($mytheme-primary, 0.08);
+    color: $mytheme-primary;
+    font-size: 0.95rem;
+}
+
+.mytheme-teacher-name {
+    font-size: 1rem;
+    color: $mytheme-dark-gray;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mytheme-avatar {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    object-fit: cover;
+    border: 2px solid $mytheme-light-gray;
+}
+
+.mytheme-instructor-name {
+    font-size: 1rem;
+    color: $mytheme-dark-gray;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 160px;
+}
+
+.mytheme-instructor-count {
+    font-size: $mytheme-font-size-sm;
+    font-weight: $mytheme-font-weight-semibold;
+    color: $mytheme-mid-gray;
+    background: $mytheme-light-bg;
+    border-radius: $mytheme-radius-full;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+// ── Progress bar ───────────────────────────────────────────
+.mytheme-progress-wrap,
+.progress-data-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+
+    .mytheme-activity-meta {
+        font-size: 12px;
+        color: $mytheme-mid-gray;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .progress {
+        height: 6px;
+        border-radius: $mytheme-radius-full;
+        background: $mytheme-light-gray;
+        overflow: hidden;
+        margin-bottom: 4px;
+
+        .progress-bar {
+            background: $mytheme-primary;
+            border-radius: $mytheme-radius-full;
+        }
+    }
+
+    .mytheme-progress-label,
+    .progress-text {
+        font-size: 0.9375rem;
+        color: $mytheme-mid-gray;
+    }
+}
+
+// ── View course button ─────────────────────────────────────
+.mytheme-view-btn,
+a.view-course-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: $mytheme-primary;
+    color: $mytheme-white;
+    border: none;
+    border-radius: $mytheme-radius-sm;
+    font-size: 1rem;
+    font-weight: $mytheme-font-weight-medium;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    transition: all $mytheme-transition-fast;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover {
+        background: $mytheme-primary-dark;
+        color: $mytheme-white;
+        transform: scale(1.03);
+    }
+}
+
+// ── Mobile FAB for course actions ─────────────────────────
+.mytheme-actions-fab {
+    position: fixed;
+    bottom: 5.5rem;   // clear Moodle's sticky footer help button
+    right: 1.25rem;
+    z-index: 1030;
+
+    .mytheme-fab-trigger {
+        width: 52px;
+        height: 52px;
+        border-radius: $mytheme-radius-full;
+        background: $mytheme-primary;
+        color: $mytheme-white;
+        border: none;
+        box-shadow: $mytheme-shadow-xl;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        transition: background $mytheme-transition-fast, transform $mytheme-transition-base;
+
+        &:hover,
+        &:focus {
+            background: $mytheme-primary-dark;
+            color: $mytheme-white;
+        }
+
+        // Rotate "+" to "×" when menu is open
+        &[aria-expanded="true"] {
+            transform: rotate(45deg);
+            background: $mytheme-primary-dark;
+        }
+    }
+
+    .mytheme-fab-menu {
+        border: 1px solid $mytheme-light-gray;
+        border-radius: $mytheme-radius-md;
+        box-shadow: $mytheme-shadow-xl;
+        padding: $mytheme-spacing-xs;
+        min-width: 190px;
+
+        .dropdown-item {
+            background: transparent;
+            border: none;
+            width: 100%;
+            text-align: left;
+            border-radius: $mytheme-radius-sm;
+            padding: $mytheme-spacing-sm $mytheme-spacing-md;
+            font-size: 0.9375rem;
+            font-weight: $mytheme-font-weight-medium;
+            color: $mytheme-dark-gray;
+            cursor: pointer;
+
+            &:hover,
+            &:focus {
+                background: $mytheme-light-bg;
+                color: $mytheme-primary;
+            }
+        }
+    }
+}
+
+@include media-breakpoint-down(md) {
+    .mytheme-myoverview-content {
+        padding-bottom: 5rem;
+    }
+}
+
+// ── Ellipsis utility (used by RemUI + mytheme templates) ───
+.ellipsis {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+}
+
+.ellipsis-2 {
+    -webkit-line-clamp: 2;
+}
+
+.ellipsis-3 {
+    -webkit-line-clamp: 3;
+}
+
+// ── Block myoverview wrapper ───────────────────────────────
+// Remove outer card shadow so inner grid cards stand out
+.block_myoverview {
+    &.block.card {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+    }
+
+    > .card-body {
+        padding: 0;
+    }
+}
+
+// ── Dashboard / component cards ────────────────────────────
+.mytheme-card {
+    @include mytheme-clay-card();
+    padding: $mytheme-card-padding;
+}
+
+.mytheme-dashboard-card {
+    @include mytheme-clay-card();
+    padding: $mytheme-card-padding;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    &__value {
+        font-size: 2rem;
+        font-weight: $mytheme-font-weight-bold;
+        color: $mytheme-near-black;
+        margin-bottom: $mytheme-spacing-xs;
+    }
+
+    &__label {
+        font-size: $mytheme-font-size-sm;
+        color: $mytheme-mid-gray;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+}

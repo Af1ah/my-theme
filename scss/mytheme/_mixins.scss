@@ -1,0 +1,236 @@
+// Mytheme Mixins
+// Reusable patterns for modern UI
+// ============================================================
+
+// Clay Card Effect
+// Soft, elevated cards with gentle shadows
+@mixin mytheme-clay-card($bg: $mytheme-white, $hover: true) {
+    background: $bg;
+    border-radius: $mytheme-radius-lg;
+    box-shadow: $mytheme-shadow-md;
+    border: 1px solid rgba($mytheme-light-gray, 0.5);
+    transition: box-shadow $mytheme-transition-base, transform $mytheme-transition-base;
+
+    @if $hover {
+        &:hover {
+            box-shadow: $mytheme-shadow-lg;
+            transform: translateY(-2px);
+        }
+    }
+}
+
+// Clay Card - Minimal variant
+@mixin mytheme-clay-card-minimal($bg: $mytheme-white) {
+    background: $bg;
+    border-radius: $mytheme-radius-md;
+    box-shadow: $mytheme-shadow-sm;
+    border: 1px solid $mytheme-light-gray;
+    transition: box-shadow $mytheme-transition-base;
+
+    &:hover {
+        box-shadow: $mytheme-shadow-md;
+    }
+}
+
+// Glassmorphism Effect
+// For dropdowns and sidebars only
+@mixin mytheme-glass($blur: $mytheme-glass-blur) {
+    background: $mytheme-glass-bg;
+    backdrop-filter: blur($blur);
+    -webkit-backdrop-filter: blur($blur);
+    border: $mytheme-glass-border;
+    box-shadow: $mytheme-shadow-lg;
+}
+
+// Glassmorphism - Darker variant
+@mixin mytheme-glass-solid() {
+    background: $mytheme-glass-bg-dark;
+    backdrop-filter: blur($mytheme-glass-blur);
+    -webkit-backdrop-filter: blur($mytheme-glass-blur);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: $mytheme-shadow-md;
+}
+
+// Button Base
+@mixin mytheme-button-base() {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $mytheme-spacing-sm;
+    padding: $mytheme-spacing-sm $mytheme-spacing-md;
+    min-height: $mytheme-button-height;
+    font-family: $mytheme-font-family;
+    font-size: $mytheme-font-size-sm;
+    font-weight: $mytheme-font-weight-medium;
+    line-height: 1;
+    border-radius: $mytheme-radius-sm;
+    border: none;
+    cursor: pointer;
+    transition: all $mytheme-transition-base;
+    text-decoration: none;
+
+    &:focus {
+        outline: 2px solid rgba($mytheme-primary, 0.4);
+        outline-offset: 2px;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+// Primary Button
+@mixin mytheme-button-primary() {
+    @include mytheme-button-base();
+    background: $mytheme-primary;
+    color: $mytheme-white;
+    box-shadow: 0 2px 4px rgba($mytheme-primary, 0.2);
+
+    &:hover:not(:disabled) {
+        background: $mytheme-primary-dark;
+        box-shadow: 0 4px 8px rgba($mytheme-primary, 0.3);
+        transform: translateY(-1px);
+    }
+
+    &:active:not(:disabled) {
+        transform: translateY(0);
+    }
+}
+
+// Secondary Button
+@mixin mytheme-button-secondary() {
+    @include mytheme-button-base();
+    background: $mytheme-light-bg;
+    color: $mytheme-dark-gray;
+    border: 1px solid $mytheme-light-gray;
+
+    &:hover:not(:disabled) {
+        background: $mytheme-light-gray;
+        border-color: $mytheme-mid-gray;
+    }
+}
+
+// Ghost Button
+@mixin mytheme-button-ghost() {
+    @include mytheme-button-base();
+    background: transparent;
+    color: $mytheme-dark-gray;
+
+    &:hover:not(:disabled) {
+        background: $mytheme-light-bg;
+    }
+}
+
+// Input Base
+@mixin mytheme-input-base() {
+    width: 100%;
+    height: $mytheme-input-height;
+    padding: $mytheme-spacing-sm $mytheme-spacing-md;
+    font-family: $mytheme-font-family;
+    font-size: $mytheme-font-size-base;
+    color: $mytheme-near-black;
+    background: $mytheme-white;
+    border: 1px solid $mytheme-light-gray;
+    border-radius: $mytheme-radius-sm;
+    transition: border-color $mytheme-transition-base, box-shadow $mytheme-transition-base;
+
+    &::placeholder {
+        color: $mytheme-mid-gray;
+    }
+
+    &:focus {
+        outline: none;
+        border-color: $mytheme-primary;
+        box-shadow: 0 0 0 3px rgba($mytheme-primary, 0.1);
+    }
+
+    &:disabled {
+        background: $mytheme-light-bg;
+        cursor: not-allowed;
+    }
+}
+
+// Smooth Transition
+@mixin mytheme-transition($properties: all) {
+    transition: $properties $mytheme-transition-base;
+}
+
+// Focus Ring
+@mixin mytheme-focus-ring($color: $mytheme-primary) {
+    &:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba($color, 0.2);
+    }
+}
+
+// Text Truncate
+@mixin mytheme-truncate() {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+// Flex Center
+@mixin mytheme-flex-center() {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+// Flex Between
+@mixin mytheme-flex-between() {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+// Icon Container
+@mixin mytheme-icon-container($size: 40px, $bg: $mytheme-light-bg) {
+    @include mytheme-flex-center();
+    width: $size;
+    height: $size;
+    background: $bg;
+    border-radius: $mytheme-radius-sm;
+    flex-shrink: 0;
+}
+
+// Badge
+@mixin mytheme-badge($bg: $mytheme-primary, $color: $mytheme-white) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    font-size: 11px;
+    font-weight: $mytheme-font-weight-semibold;
+    color: $color;
+    background: $bg;
+    border-radius: $mytheme-radius-full;
+}
+
+// Responsive Breakpoints
+@mixin mytheme-mobile() {
+    @media (max-width: 767.98px) {
+        @content;
+    }
+}
+
+@mixin mytheme-tablet() {
+    @media (min-width: 768px) and (max-width: 991.98px) {
+        @content;
+    }
+}
+
+@mixin mytheme-desktop() {
+    @media (min-width: 992px) {
+        @content;
+    }
+}
+
+@mixin mytheme-large-desktop() {
+    @media (min-width: 1200px) {
+        @content;
+    }
+}

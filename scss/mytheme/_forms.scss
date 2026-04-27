@@ -1,0 +1,429 @@
+// Mytheme Forms
+// Clean, accessible form design
+// ============================================================
+
+// Form Group
+.form-group,
+.fitem {
+    margin-bottom: $mytheme-spacing-lg;
+}
+
+// Labels
+.form-label,
+.col-form-label,
+label {
+    font-size: $mytheme-font-size-sm;
+    font-weight: $mytheme-font-weight-medium;
+    color: $mytheme-near-black;
+    margin-bottom: $mytheme-spacing-sm;
+}
+
+// Required indicator
+.fa-exclamation-circle,
+.text-danger {
+    color: $mytheme-danger;
+}
+
+// Text Inputs
+.form-control,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="url"],
+input[type="tel"],
+input[type="search"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+textarea {
+    @include mytheme-input-base();
+}
+
+// Moodle bridge selectors used in mforms and admin forms.
+.mform input[type="text"],
+.mform input[type="email"],
+.mform input[type="password"],
+.mform input[type="number"],
+.mform input[type="url"],
+.mform input[type="search"],
+.mform textarea,
+.mform .form-control,
+.mform .custom-select,
+.mform .form-select,
+.mform select {
+    @include mytheme-input-base();
+}
+
+textarea.form-control {
+    height: auto;
+    min-height: 100px;
+    resize: vertical;
+}
+
+// Select
+select.form-control,
+.form-select,
+.custom-select {
+    @include mytheme-input-base();
+    appearance: none;
+    padding-right: $mytheme-spacing-xl;
+}
+
+.mform select,
+.mform .custom-select,
+.mform .form-select {
+    appearance: none;
+    padding-right: $mytheme-spacing-xl;
+}
+
+// Checkbox and Radio
+.form-check {
+    padding-left: 0;
+    margin-bottom: $mytheme-spacing-sm;
+}
+
+// stylelint-disable function-url-scheme-disallowed-list
+.form-check-input {
+    width: 18px;
+    height: 18px;
+    margin-right: $mytheme-spacing-sm;
+    border: 2px solid $mytheme-light-gray;
+    border-radius: 4px;
+    // Use background-color (not shorthand) so Bootstrap's background-image for
+    // the tick/dot survives in the unchecked state.
+    background-color: $mytheme-white;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    cursor: pointer;
+    transition: all $mytheme-transition-fast;
+    flex-shrink: 0;
+
+    // Override Bootstrap 5 CSS-variable-driven checked colour.
+    &:checked {
+        --bs-form-check-input-checked-bg-color: #{$mytheme-primary};
+        --bs-form-check-input-checked-border-color: #{$mytheme-primary};
+        background-color: $mytheme-primary;
+        border-color: $mytheme-primary;
+    }
+
+    // Checkbox — white tick mark.
+    &[type="checkbox"]:checked {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+    }
+
+    // Radio — white inner dot.
+    &[type="radio"] {
+        border-radius: $mytheme-radius-full;
+
+        &:checked {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23fff'/%3e%3c/svg%3e");
+        }
+    }
+
+    &:focus {
+        box-shadow: 0 0 0 3px rgba($mytheme-primary, 0.15);
+        border-color: $mytheme-primary;
+        outline: 0;
+    }
+
+    // Indeterminate state (partial select-all, etc.).
+    &:indeterminate {
+        background-color: $mytheme-primary;
+        border-color: $mytheme-primary;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10h8'/%3e%3c/svg%3e");
+    }
+}
+// stylelint-enable function-url-scheme-disallowed-list
+
+.form-check-label {
+    font-size: $mytheme-font-size-sm;
+    color: $mytheme-dark-gray;
+    cursor: pointer;
+}
+
+// Custom Checkbox/Radio (Moodle style)
+.custom-control {
+    padding-left: 0;
+    min-height: auto;
+}
+
+.custom-control-input {
+    position: absolute;
+    opacity: 0;
+
+    &:checked ~ .custom-control-label::before {
+        background-color: $mytheme-primary;
+        border-color: $mytheme-primary;
+    }
+
+    &:focus ~ .custom-control-label::before {
+        box-shadow: 0 0 0 3px rgba($mytheme-primary, 0.15);
+    }
+}
+
+.custom-control-label {
+    display: flex;
+    align-items: center;
+    padding-left: 28px;
+    position: relative;
+    cursor: pointer;
+
+    &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        width: 18px;
+        height: 18px;
+        border: 2px solid $mytheme-light-gray;
+        border-radius: 4px;
+        background: $mytheme-white;
+        transition: all $mytheme-transition-fast;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        left: 6px;
+        top: 50%;
+        width: 6px;
+        height: 10px;
+        border: solid $mytheme-white;
+        border-width: 0 2px 2px 0;
+        transform: translateY(-55%) rotate(45deg);
+        opacity: 0;
+        transition: opacity $mytheme-transition-fast;
+    }
+}
+
+.custom-control-input:checked ~ .custom-control-label::after {
+    opacity: 1;
+}
+
+.custom-radio .custom-control-label::before {
+    border-radius: $mytheme-radius-full;
+}
+
+.custom-radio .custom-control-label::after {
+    border: none;
+    width: 8px;
+    height: 8px;
+    background: $mytheme-white;
+    border-radius: $mytheme-radius-full;
+    left: 5px;
+    transform: translateY(-50%);
+}
+
+// File Input
+.form-control-file,
+input[type="file"] {
+    display: block;
+    padding: $mytheme-spacing-md;
+    border: 2px dashed $mytheme-light-gray;
+    border-radius: $mytheme-radius-md;
+    background: $mytheme-light-bg;
+    transition: all $mytheme-transition-base;
+    cursor: pointer;
+
+    &:hover {
+        border-color: $mytheme-primary;
+        background: rgba($mytheme-primary, 0.02);
+    }
+}
+
+// File Manager
+.filemanager {
+    border: 1px solid $mytheme-light-gray;
+    border-radius: $mytheme-radius-md;
+    background: $mytheme-white;
+
+    .fp-navbar {
+        background: $mytheme-light-bg;
+        border-bottom: 1px solid $mytheme-light-gray;
+        border-radius: $mytheme-radius-md $mytheme-radius-md 0 0;
+    }
+}
+
+// Input Group
+.input-group {
+    .form-control {
+        border-radius: $mytheme-radius-sm;
+
+        &:not(:first-child) {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+
+        &:not(:last-child) {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+    }
+
+    .input-group-text {
+        background: $mytheme-light-bg;
+        border: 1px solid $mytheme-light-gray;
+        border-radius: $mytheme-radius-sm;
+        color: $mytheme-mid-gray;
+        padding: 0 $mytheme-spacing-md;
+    }
+
+    .btn {
+        border-radius: $mytheme-radius-sm;
+    }
+}
+
+// Form Feedback
+.form-control.is-valid,
+.was-validated .form-control:valid {
+    border-color: $mytheme-success;
+
+    &:focus {
+        box-shadow: 0 0 0 3px rgba($mytheme-success, 0.15);
+    }
+}
+
+.form-control.is-invalid,
+.was-validated .form-control:invalid {
+    border-color: $mytheme-danger;
+
+    &:focus {
+        box-shadow: 0 0 0 3px rgba($mytheme-danger, 0.15);
+    }
+}
+
+.valid-feedback {
+    color: $mytheme-success;
+    font-size: $mytheme-font-size-sm;
+}
+
+.invalid-feedback {
+    color: $mytheme-danger;
+    font-size: $mytheme-font-size-sm;
+}
+
+// Help Text
+.form-text,
+.help-block {
+    font-size: $mytheme-font-size-sm;
+    color: $mytheme-mid-gray;
+    margin-top: $mytheme-spacing-xs;
+}
+
+// Search Form
+.simplesearchform {
+    .input-group {
+        .form-control {
+            border-right: none;
+        }
+
+        .btn {
+            background: $mytheme-light-bg;
+            border: 1px solid $mytheme-light-gray;
+            border-left: none;
+            color: $mytheme-mid-gray;
+
+            &:hover {
+                background: $mytheme-light-gray;
+                color: $mytheme-near-black;
+            }
+        }
+    }
+}
+
+// Moodle Form (mform)
+.mform {
+    .fcontainer {
+        background: $mytheme-white;
+        border-radius: $mytheme-radius-lg;
+        padding: $mytheme-spacing-lg;
+        border: 1px solid $mytheme-light-gray;
+    }
+
+    .fitem {
+        padding: $mytheme-spacing-md 0;
+        border-bottom: 1px solid $mytheme-light-gray;
+
+        &:last-child {
+            border-bottom: none;
+        }
+    }
+
+    .felement {
+        margin-top: $mytheme-spacing-sm;
+    }
+
+    fieldset {
+        border: none;
+        padding: 0;
+        margin-bottom: $mytheme-spacing-lg;
+
+        legend {
+            font-size: $mytheme-font-size-lg;
+            font-weight: $mytheme-font-weight-semibold;
+            color: $mytheme-near-black;
+            padding-bottom: $mytheme-spacing-sm;
+            border-bottom: 2px solid $mytheme-primary-light;
+            margin-bottom: $mytheme-spacing-md;
+        }
+    }
+
+    .form-inline {
+        display: flex;
+        align-items: center;
+        gap: $mytheme-spacing-sm;
+    }
+}
+
+// Input-group flex fix: .mform .form-control sets width:100% via mytheme-input-base().
+// Restore Bootstrap's width:1% / flex:1 1 auto so the inline submit button
+// never wraps. The triple-class selector beats the .mform .form-control rule.
+.mform .input-group .form-control,
+.simplesearchform .input-group .form-control,
+.input-group > .form-control {
+    width: 1%;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+// Autocomplete tag pills (form_autocomplete_selection_items template uses
+// "badge bg-secondary text-dark" — override to match the theme palette)
+.form-autocomplete-selection {
+    .badge {
+        --bs-secondary-rgb: #{red($mytheme-primary)}, #{green($mytheme-primary)}, #{blue($mytheme-primary)};
+        --bs-bg-opacity: 0.12;
+        background-color: rgba($mytheme-primary, 0.12);
+        color: $mytheme-primary-dark;
+        border: 1px solid rgba($mytheme-primary, 0.25);
+        font-size: 0.8125rem;
+        font-weight: $mytheme-font-weight-medium;
+        padding: 0.3em 0.6em;
+        border-radius: $mytheme-radius-full;
+
+        // The × delete prefix
+        span[aria-hidden="true"] {
+            color: $mytheme-primary;
+            opacity: 0.7;
+            margin-right: 0.15em;
+        }
+    }
+}
+
+// Editor
+.editor_atto_wrap {
+    border: 1px solid $mytheme-light-gray;
+    border-radius: $mytheme-radius-md;
+    overflow: hidden;
+
+    .editor_atto_toolbar {
+        background: $mytheme-light-bg;
+        border-bottom: 1px solid $mytheme-light-gray;
+        padding: $mytheme-spacing-sm;
+    }
+
+    .editor_atto_content {
+        padding: $mytheme-spacing-md;
+        min-height: 200px;
+    }
+}

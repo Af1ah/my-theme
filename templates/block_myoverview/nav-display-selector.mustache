@@ -1,0 +1,18 @@
+{{!
+    @template block_myoverview/nav-display-selector
+    Mytheme override - icon-based display selector.
+}}
+<div class="mytheme-myoverview-display" role="tablist" aria-label="{{#str}} aria:displaydropdown, block_myoverview {{/str}}">
+    {{#layouts}}
+    <a class="mytheme-display-option {{#active}}active{{/active}}"
+        href="#"
+        data-display-option="display"
+        data-value="{{id}}"
+        data-pref="{{id}}"
+        aria-label="{{arialabel}}"
+        aria-controls="courses-view-{{uniqid}}"
+        role="tab"
+        {{#active}}aria-current="true"{{/active}}
+        title="{{name}}"></a>
+    {{/layouts}}
+</div>

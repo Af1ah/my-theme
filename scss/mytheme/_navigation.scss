@@ -1,0 +1,531 @@
+// Mytheme Navigation
+// Modern RemUI-inspired navbar + sidebar + breadcrumb
+// ============================================================
+
+// ── Navbar shell ──────────────────────────────────────────
+.mytheme-navbar,
+.navbar {
+    background: $mytheme-white;
+    border-bottom: 1px solid $mytheme-light-gray;
+    min-height: $mytheme-navbar-height;
+    padding: 0 $mytheme-spacing-lg;
+    box-shadow: $mytheme-shadow-sm;
+    z-index: $mytheme-z-fixed;
+
+    @include mytheme-mobile() {
+        padding: 0 $mytheme-spacing-md;
+    }
+}
+
+// ── Brand / Logo ──────────────────────────────────────────
+.mytheme-brand,
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: $mytheme-spacing-sm;
+    color: $mytheme-near-black;
+    text-decoration: none;
+    font-weight: $mytheme-font-weight-bold;
+    font-size: 1.1rem;
+    padding: 0;
+
+    &:hover {
+        color: $mytheme-primary;
+    }
+}
+
+.mytheme-logo {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+}
+
+.mytheme-sitename {
+    font-size: 1.05rem;
+    font-weight: $mytheme-font-weight-bold;
+    color: inherit;
+    white-space: nowrap;
+}
+
+// ── Primary navigation (site menu) ────────────────────────
+.primary-navigation {
+    .nav-tabs,
+    .nav {
+        border: none;
+    }
+
+    .nav-link,
+    a.nav-link {
+        display: flex;
+        align-items: center;
+        gap: $mytheme-spacing-xs;
+        padding: 0 $mytheme-spacing-md;
+        color: $mytheme-dark-gray;
+        font-size: 1rem;
+        font-weight: $mytheme-font-weight-medium;
+        border-radius: 0;
+        border: none;
+        border-bottom: 3px solid transparent;
+        transition: color $mytheme-transition-fast, border-color $mytheme-transition-fast;
+        white-space: nowrap;
+
+        &:hover {
+            color: $mytheme-primary;
+            border-bottom-color: rgba($mytheme-primary, 0.25);
+        }
+
+        &.active,
+        &[aria-current] {
+            color: $mytheme-primary;
+            font-weight: $mytheme-font-weight-semibold;
+            border-bottom-color: $mytheme-primary;
+        }
+    }
+
+    // Keep caret behavior from core/Bootstrap to avoid layout regressions.
+}
+
+// ── User navigation (right side) ──────────────────────────
+#usernavigation {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: $mytheme-navbar-height;
+
+    // Generic nav-link icons in user nav area
+    .nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: $mytheme-radius-sm;
+        color: $mytheme-dark-gray;
+        transition: background $mytheme-transition-fast, color $mytheme-transition-fast;
+        padding: 0;
+        position: relative;
+
+        &:hover,
+        &:focus {
+            background: $mytheme-light-bg;
+            color: $mytheme-primary;
+        }
+
+        .icon {
+            margin: 0;
+            width: 18px;
+            height: 18px;
+        }
+    }
+
+    // Popover regions (notifications, messages)
+    .popover-region {
+        position: relative;
+
+        .popover-region-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border: none;
+            border-radius: $mytheme-radius-sm;
+            background: transparent;
+            color: $mytheme-dark-gray;
+            cursor: pointer;
+            transition: background $mytheme-transition-fast, color $mytheme-transition-fast;
+            position: relative;
+            padding: 0;
+
+            &:hover,
+            &[aria-expanded="true"] {
+                background: $mytheme-light-bg;
+                color: $mytheme-primary;
+            }
+
+            .icon {
+                margin: 0;
+                width: 18px;
+                height: 18px;
+            }
+        }
+
+        // Notification badge
+        .count-container {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            min-width: 16px;
+            height: 16px;
+            padding: 0 3px;
+            background: $mytheme-danger;
+            color: $mytheme-white;
+            font-size: 9px;
+            font-weight: $mytheme-font-weight-bold;
+            border-radius: $mytheme-radius-full;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            pointer-events: none;
+
+            &.hidden {
+                display: none;
+            }
+        }
+    }
+}
+
+// ── Search box in navbar ───────────────────────────────────
+.mytheme-nav-search {
+    .input-group,
+    form {
+        display: flex;
+        align-items: center;
+    }
+
+    input[type="text"],
+    input[type="search"] {
+        height: 36px;
+        border-radius: $mytheme-radius-sm;
+        border: 1px solid $mytheme-light-gray;
+        padding: 0 $mytheme-spacing-md;
+        font-size: $mytheme-font-size-sm;
+        background: $mytheme-light-bg;
+        color: $mytheme-near-black;
+        transition: border-color $mytheme-transition-fast, background $mytheme-transition-fast;
+        width: 200px;
+
+        &:focus {
+            border-color: $mytheme-primary;
+            background: $mytheme-white;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba($mytheme-primary, 0.12);
+        }
+
+        @include mytheme-mobile() {
+            width: 140px;
+        }
+    }
+
+    .btn {
+        height: 36px;
+        border-radius: 0 $mytheme-radius-sm $mytheme-radius-sm 0;
+    }
+}
+
+// Search input used in core's navbar (core/search_input_navbar)
+#usernavigation .search-input-wrapper {
+    input {
+        border-radius: $mytheme-radius-sm;
+        border: 1px solid $mytheme-light-gray;
+        background: $mytheme-light-bg;
+        font-size: $mytheme-font-size-sm;
+        height: 36px;
+        padding: 0 10px;
+
+        &:focus {
+            border-color: $mytheme-primary;
+            background: $mytheme-white;
+            box-shadow: 0 0 0 3px rgba($mytheme-primary, 0.12);
+        }
+    }
+}
+
+// ── Edit mode toggle ───────────────────────────────────────
+.editmode-switch-form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+
+    .editmode-label {
+        display: none;
+    }
+
+    .form-check.form-switch {
+        margin: 0;
+        padding: 0;
+
+        .form-check-input {
+            width: 2.25rem;
+            height: 1.2rem;
+            margin: 0;
+            cursor: pointer;
+            background-color: $mytheme-light-gray;
+            border-color: $mytheme-mid-gray;
+            transition: background-color $mytheme-transition-fast;
+            flex-shrink: 0;
+
+            &:checked {
+                background-color: $mytheme-primary;
+                border-color: $mytheme-primary;
+            }
+
+            &:focus {
+                box-shadow: 0 0 0 3px rgba($mytheme-primary, 0.2);
+            }
+        }
+
+        .form-check-label:last-child {
+            display: none;
+        }
+    }
+}
+
+// ── User menu ──────────────────────────────────────────────
+.usermenu-container {
+    display: flex;
+    align-items: center;
+}
+
+.usermenu {
+    .dropdown-toggle {
+        display: flex;
+        align-items: center;
+        gap: $mytheme-spacing-xs;
+        padding: $mytheme-spacing-xs $mytheme-spacing-sm;
+        border-radius: $mytheme-radius-sm;
+        color: $mytheme-near-black;
+        text-decoration: none;
+        transition: background $mytheme-transition-fast;
+
+        &:hover {
+            background: $mytheme-light-bg;
+        }
+
+        // Hide default caret
+        &::after {
+            display: none;
+        }
+    }
+
+    .userpicture {
+        width: 34px;
+        height: 34px;
+        border-radius: $mytheme-radius-full;
+        object-fit: cover;
+        border: 2px solid $mytheme-light-gray;
+    }
+
+    .usertext {
+        font-size: $mytheme-font-size-sm;
+        font-weight: $mytheme-font-weight-medium;
+        color: $mytheme-near-black;
+        max-width: 120px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        @include mytheme-mobile() {
+            display: none;
+        }
+    }
+}
+
+// ── Dropdown menus (user menu, more menu) ─────────────────
+#usernavigation .dropdown-menu,
+.primary-navigation .dropdown-menu,
+.moremenu .dropdown-menu {
+    border: 1px solid $mytheme-light-gray;
+    border-radius: $mytheme-radius-md;
+    box-shadow: $mytheme-shadow-lg;
+    padding: $mytheme-spacing-xs;
+    min-width: 200px;
+
+    .dropdown-item {
+        border-radius: $mytheme-radius-sm;
+        padding: $mytheme-spacing-xs $mytheme-spacing-md;
+        font-size: $mytheme-font-size-sm;
+        color: $mytheme-dark-gray;
+        display: flex;
+        align-items: center;
+        gap: $mytheme-spacing-sm;
+
+        &:hover,
+        &:focus {
+            background: $mytheme-light-bg;
+            color: $mytheme-primary;
+        }
+
+        .icon {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            opacity: 0.7;
+        }
+    }
+
+    .dropdown-divider {
+        border-color: $mytheme-light-gray;
+        margin: $mytheme-spacing-xs 0;
+    }
+}
+
+// ── Sidebar / Drawers ─────────────────────────────────────
+.drawer {
+    background: $mytheme-white;
+    border-right: 1px solid $mytheme-light-gray;
+    box-shadow: $mytheme-shadow-lg;
+
+    &.drawer-right {
+        border-right: none;
+        border-left: 1px solid $mytheme-light-gray;
+    }
+
+    .drawerheader {
+        background: $mytheme-white;
+        border-bottom: 1px solid $mytheme-light-gray;
+        min-height: $mytheme-navbar-height;
+        padding: 0 $mytheme-spacing-md;
+        display: flex;
+        align-items: center;
+        gap: $mytheme-spacing-sm;
+    }
+
+    .drawerheading {
+        font-size: 1.0625rem;
+        font-weight: $mytheme-font-weight-semibold;
+        color: $mytheme-near-black;
+    }
+
+    // Nav links inside drawer
+    .list-group-item {
+        border: none;
+        border-radius: $mytheme-radius-sm;
+        margin-bottom: 2px;
+        padding: $mytheme-spacing-sm $mytheme-spacing-md;
+        color: $mytheme-dark-gray;
+        font-size: 1rem;
+        font-weight: $mytheme-font-weight-medium;
+        transition: background $mytheme-transition-fast, color $mytheme-transition-fast;
+
+        &:hover {
+            background: $mytheme-light-bg;
+            color: $mytheme-primary;
+        }
+
+        &.active {
+            background: rgba($mytheme-primary, 0.08);
+            color: $mytheme-primary;
+            font-weight: $mytheme-font-weight-semibold;
+        }
+    }
+}
+
+// ── Drawer toggles (sidebar open/close buttons) ────────────
+.drawer-toggles {
+    padding: $mytheme-spacing-sm 0;
+
+    .btn-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: $mytheme-radius-sm;
+        background: $mytheme-light-bg;
+        border: 1px solid $mytheme-light-gray;
+        color: $mytheme-dark-gray;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all $mytheme-transition-fast;
+        padding: 0;
+
+        &:hover {
+            background: $mytheme-white;
+            border-color: $mytheme-primary;
+            color: $mytheme-primary;
+        }
+
+        .icon {
+            margin: 0;
+            width: 16px;
+            height: 16px;
+        }
+    }
+}
+
+// ── Secondary navigation (course tabs) ────────────────────
+.secondary-navigation {
+    background: $mytheme-white;
+    border-bottom: 1px solid $mytheme-light-gray;
+
+    .nav-link {
+        padding: $mytheme-spacing-sm $mytheme-spacing-md;
+        color: $mytheme-dark-gray;
+        font-size: 1rem;
+        font-weight: $mytheme-font-weight-medium;
+        border-radius: $mytheme-radius-sm;
+        transition: color $mytheme-transition-fast, background $mytheme-transition-fast;
+
+        &:hover {
+            color: $mytheme-primary;
+            background: $mytheme-light-bg;
+        }
+
+        &.active {
+            color: $mytheme-primary;
+            background: rgba($mytheme-primary, 0.08);
+        }
+    }
+}
+
+// ── Breadcrumb ─────────────────────────────────────────────
+.breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    font-size: 1rem;
+    flex-wrap: wrap;
+
+    .breadcrumb-item {
+        color: $mytheme-mid-gray;
+
+        + .breadcrumb-item::before {
+            color: $mytheme-light-gray;
+        }
+
+        a {
+            color: $mytheme-dark-gray;
+            text-decoration: none;
+
+            &:hover {
+                color: $mytheme-primary;
+            }
+        }
+
+        &.active {
+            color: $mytheme-near-black;
+        }
+    }
+}
+
+// ── Language menu ──────────────────────────────────────────
+.language-menu {
+    .dropdown-toggle {
+        display: flex;
+        align-items: center;
+        gap: $mytheme-spacing-xs;
+        padding: $mytheme-spacing-xs $mytheme-spacing-sm;
+        border-radius: $mytheme-radius-sm;
+        font-size: $mytheme-font-size-sm;
+        color: $mytheme-dark-gray;
+        transition: background $mytheme-transition-fast;
+
+        &:hover {
+            background: $mytheme-light-bg;
+            color: $mytheme-primary;
+        }
+    }
+}
+
+// ── Page layout body padding (fixed navbar offset) ─────────
+body.has-navbar {
+    padding-top: $mytheme-navbar-height;
+}
+
+// Moodle adds padding via Bootstrap, ensure our navbar height matches
+#page,
+#page-wrapper {
+    // page-wrapper is a Boost convention; ensure content clears navbar
+}

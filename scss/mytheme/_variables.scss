@@ -1,0 +1,126 @@
+// Mytheme Variables
+// Modern Moodle UI Theme - Claymorphism + Minimal + Glassmorphism
+// ============================================================
+
+// Color Palette - Soft, Professional Tones
+// -----------------------------------------
+
+// Base Colors (No pure black/white)
+$mytheme-white: #fff;
+$mytheme-off-white: #fafbfc;
+$mytheme-light-bg: #f5f7fa;
+$mytheme-light-gray: #e4e7ec;
+$mytheme-mid-gray: #9ca3af;
+$mytheme-dark-gray: #4b5563;
+$mytheme-near-black: #1f2937;
+
+// These will be overridden by theme settings
+$mytheme-primary: #4f7df3 !default;
+$mytheme-secondary: #6b7280 !default;
+
+// Accent Colors
+$mytheme-success: #10b981;
+$mytheme-warning: #f59e0b;
+$mytheme-danger: #ef4444;
+$mytheme-info: #3b82f6;
+
+// Derived Colors
+$mytheme-primary-light: lighten($mytheme-primary, 35%);
+$mytheme-primary-dark: darken($mytheme-primary, 10%);
+$mytheme-secondary-light: lighten($mytheme-secondary, 30%);
+
+// Typography
+// -----------------------------------------
+$mytheme-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+$mytheme-font-size-base: 1rem; // 16px
+$mytheme-font-size-sm: 0.9375rem; // 15px
+$mytheme-font-size-lg: 1.125rem; // 18px
+$mytheme-font-size-xl: 1.375rem; // 22px
+
+$mytheme-font-weight-normal: 400;
+$mytheme-font-weight-medium: 500;
+$mytheme-font-weight-semibold: 600;
+$mytheme-font-weight-bold: 700;
+
+$mytheme-line-height-base: 1.6;
+$mytheme-line-height-tight: 1.4;
+
+// Spacing
+// -----------------------------------------
+$mytheme-spacing-xs: 0.25rem; // 4px
+$mytheme-spacing-sm: 0.5rem; // 8px
+$mytheme-spacing-md: 1rem; // 16px
+$mytheme-spacing-lg: 1.5rem; // 24px
+$mytheme-spacing-xl: 2rem; // 32px
+$mytheme-spacing-xxl: 3rem; // 48px
+
+// Border Radius (Clay style - rounded)
+// -----------------------------------------
+$mytheme-radius-sm: 8px;
+$mytheme-radius-md: 12px;
+$mytheme-radius-lg: 16px;
+$mytheme-radius-xl: 20px;
+$mytheme-radius-full: 9999px;
+
+// Shadows - Clay Style (Soft, Layered)
+// -----------------------------------------
+$mytheme-shadow-sm:
+    0 2px 4px rgba(0, 0, 0, 0.04),
+    0 1px 2px rgba(0, 0, 0, 0.06);
+
+$mytheme-shadow-md:
+    0 4px 8px rgba(0, 0, 0, 0.04),
+    0 2px 4px rgba(0, 0, 0, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.04);
+
+$mytheme-shadow-lg:
+    0 8px 16px rgba(0, 0, 0, 0.06),
+    0 4px 8px rgba(0, 0, 0, 0.04),
+    0 2px 4px rgba(0, 0, 0, 0.02);
+
+$mytheme-shadow-xl:
+    0 16px 32px rgba(0, 0, 0, 0.08),
+    0 8px 16px rgba(0, 0, 0, 0.04),
+    0 4px 8px rgba(0, 0, 0, 0.02);
+
+// Clay-style inner shadow for depth
+$mytheme-shadow-clay-inset:
+    inset 0 2px 4px rgba(255, 255, 255, 0.8),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.05);
+
+// Glassmorphism
+// -----------------------------------------
+$mytheme-glass-bg: rgba(255, 255, 255, 0.6);
+$mytheme-glass-bg-dark: rgba(255, 255, 255, 0.8);
+$mytheme-glass-blur: 10px;
+$mytheme-glass-border: 1px solid rgba(255, 255, 255, 0.3);
+
+// Transitions
+// -----------------------------------------
+$mytheme-transition-fast: 0.15s ease;
+$mytheme-transition-base: 0.2s ease;
+$mytheme-transition-slow: 0.3s ease;
+
+// Z-Index Scale
+// -----------------------------------------
+$mytheme-z-dropdown: 1000;
+$mytheme-z-sticky: 1020;
+$mytheme-z-fixed: 1030;
+$mytheme-z-modal-backdrop: 1040;
+$mytheme-z-modal: 1050;
+$mytheme-z-popover: 1060;
+$mytheme-z-tooltip: 1070;
+
+// Layout
+// -----------------------------------------
+$mytheme-navbar-height: 64px;
+$mytheme-sidebar-width: 280px;
+$mytheme-sidebar-collapsed-width: 64px;
+$mytheme-content-max-width: 1540px;
+
+// Component Specific
+// -----------------------------------------
+$mytheme-card-padding: $mytheme-spacing-lg;
+$mytheme-card-radius: $mytheme-radius-lg;
+$mytheme-input-height: 44px;
+$mytheme-button-height: 40px;
