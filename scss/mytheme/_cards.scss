@@ -357,7 +357,8 @@
     @extend .mytheme-course-grid;
 }
 
-.pagelayout-mycourses {
+.pagelayout-mycourses,
+.page-mycourses {
     #page-content,
     #page.drawers .main-inner,
     #region-main-box {
@@ -369,8 +370,8 @@
     }
 
     .block_myoverview > .card-header,
-    .block_myoverview .card-title,
-    .block_myoverview h3.card-title,
+    .block_myoverview > .card-body > .card-title,
+    .block_myoverview > .card-body > h3.h5.card-title.d-inline,
     .block_myoverview [id^="instance-"][id$="-header"] {
         display: none;
     }

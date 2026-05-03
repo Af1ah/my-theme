@@ -219,11 +219,20 @@ hr {
         padding-top: 0.5rem;
     }
 
+    @include mytheme-mobile() {
+        #page-content {
+            padding: 0.5rem;
+        }
+    }
+
     #page-header {
-        padding-top: $mytheme-spacing-sm;
-        padding-bottom: $mytheme-spacing-md;
+        padding: 0;
         border-bottom: 0;
         background: transparent;
+    }
+
+    .header-maxwidth {
+        padding: 0;
     }
 
     .page-header-headings h1 {
