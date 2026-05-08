@@ -1,0 +1,47 @@
+{{!
+    @template block_myoverview/view-cards
+    Mytheme override - RemUI-inspired card grid with progress and actions.
+}}
+{{< core_course/coursecards }}
+    {{$classes}}mytheme-myoverview-cards edw-course-card-grid{{/classes}}
+    {{$menu}}
+        <div class="mytheme-card-action-menu">
+            {{> block_myoverview/course-action-menu }}
+        </div>
+    {{/menu}}
+    {{$progress}}
+        {{#hasprogress}}
+            <div class="mytheme-progress-wrap">
+                {{#activitydata}}
+                    <span class="mytheme-activity-meta" title="{{activitydata}}">{{activitydata}}</span>
+                {{/activitydata}}
+                <div class="progress">
+                    <div class="progress-bar" role="progressbar"
+                        style="width: {{progress}}%;"
+                        aria-valuenow="{{progress}}" aria-valuemin="0" aria-valuemax="100"
+                        title="{{progress}}%"></div>
+                </div>
+                <div class="mytheme-progress-label">
+                    <span class="visually-hidden">{{#str}}aria:courseprogress, block_myoverview{{/str}}</span>
+                    <span>{{progress}}% {{#str}}complete, core{{/str}}</span>
+                </div>
+            </div>
+        {{/hasprogress}}
+    {{/progress}}
+    {{$coursename}}
+        <span title="{{{fullname}}}">
+            {{#shortentext}}80, {{{fullname}}} {{/shortentext}}
+        </span>
+    {{/coursename}}
+    {{$coursecategory}}
+        {{#showcoursecategory}}
+            <span class="visually-hidden">{{#str}}aria:coursecategory, core_course{{/str}}</span>
+            <span>{{{coursecategory}}}</span>
+        {{/showcoursecategory}}
+    {{/coursecategory}}
+    {{$divider}}
+        {{#showcoursecategory}}
+            <span class="mytheme-cat-divider">|</span>
+        {{/showcoursecategory}}
+    {{/divider}}
+{{/ core_course/coursecards }}

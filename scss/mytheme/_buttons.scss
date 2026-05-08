@@ -1,0 +1,319 @@
+// Mytheme Buttons
+// Flat design with subtle hover elevation
+// ============================================================
+
+// Primary Button
+.mytheme-btn {
+    @include mytheme-button-base();
+
+    &--primary {
+        @include mytheme-button-primary();
+    }
+
+    &--secondary {
+        @include mytheme-button-secondary();
+    }
+
+    &--ghost {
+        @include mytheme-button-ghost();
+    }
+
+    &--danger {
+        @include mytheme-button-base();
+        background: $mytheme-danger;
+        color: $mytheme-white;
+
+        &:hover:not(:disabled) {
+            background: darken($mytheme-danger, 8%);
+            box-shadow: 0 4px 8px rgba($mytheme-danger, 0.3);
+            transform: translateY(-1px);
+        }
+    }
+
+    &--success {
+        @include mytheme-button-base();
+        background: $mytheme-success;
+        color: $mytheme-white;
+
+        &:hover:not(:disabled) {
+            background: darken($mytheme-success, 8%);
+            box-shadow: 0 4px 8px rgba($mytheme-success, 0.3);
+            transform: translateY(-1px);
+        }
+    }
+
+    &--sm {
+        padding: $mytheme-spacing-xs $mytheme-spacing-sm;
+        min-height: 32px;
+        font-size: 12px;
+    }
+
+    &--lg {
+        padding: $mytheme-spacing-md $mytheme-spacing-lg;
+        min-height: 48px;
+        font-size: $mytheme-font-size-base;
+    }
+
+    &--icon {
+        padding: $mytheme-spacing-sm;
+        min-width: $mytheme-button-height;
+    }
+
+    &--full {
+        width: 100%;
+    }
+}
+
+// Override Bootstrap buttons
+.btn {
+    @include mytheme-button-base();
+    border-radius: $mytheme-radius-sm;
+
+    &:focus,
+    &.focus {
+        box-shadow: 0 0 0 3px rgba($mytheme-primary, 0.15);
+    }
+}
+
+// Moodle/Bootstrap bridge: style default button entry points used by core rendering.
+.singlebutton .btn,
+.singleselect .btn,
+.mform .btn,
+.form-inline .btn,
+.buttons .btn,
+.btn-group .btn,
+input[type="submit"],
+input[type="button"],
+button[type="submit"],
+button[type="button"] {
+    border-radius: $mytheme-radius-sm;
+    min-height: $mytheme-button-height;
+    font-family: $mytheme-font-family;
+    font-size: $mytheme-font-size-sm;
+    font-weight: $mytheme-font-weight-medium;
+    transition: all $mytheme-transition-base;
+}
+
+.singlebutton .btn-primary,
+.mform .btn-primary,
+.buttons .btn-primary {
+    background-color: $mytheme-primary;
+    border-color: $mytheme-primary;
+    color: $mytheme-white;
+
+    &:hover,
+    &:focus {
+        background-color: $mytheme-primary-dark;
+        border-color: $mytheme-primary-dark;
+        color: $mytheme-white;
+        box-shadow: 0 4px 8px rgba($mytheme-primary, 0.25);
+        transform: translateY(-1px);
+    }
+}
+
+.singlebutton .btn-secondary,
+.mform .btn-secondary,
+.buttons .btn-secondary,
+.btn-light {
+    background-color: $mytheme-light-bg;
+    border-color: $mytheme-light-gray;
+    color: $mytheme-dark-gray;
+
+    &:hover,
+    &:focus {
+        background-color: $mytheme-light-gray;
+        border-color: $mytheme-mid-gray;
+        color: $mytheme-near-black;
+    }
+}
+
+.btn-primary {
+    // Pin CSS variables so Bootstrap's color-mix() hover logic never darkens the text.
+    --bs-btn-color: #{$mytheme-white};
+    --bs-btn-hover-color: #{$mytheme-white};
+    --bs-btn-active-color: #{$mytheme-white};
+    --bs-btn-disabled-color: #{$mytheme-white};
+    background-color: $mytheme-primary;
+    border-color: $mytheme-primary;
+    color: $mytheme-white;
+
+    &:hover,
+    &:focus {
+        background-color: $mytheme-primary-dark;
+        border-color: $mytheme-primary-dark;
+        color: $mytheme-white;
+        box-shadow: 0 4px 8px rgba($mytheme-primary, 0.25);
+        transform: translateY(-1px);
+    }
+
+    &:active {
+        color: $mytheme-white;
+        transform: translateY(0);
+    }
+}
+
+.btn-secondary {
+    background-color: $mytheme-light-bg;
+    border-color: $mytheme-light-gray;
+    color: $mytheme-dark-gray;
+
+    &:hover,
+    &:focus {
+        background-color: $mytheme-light-gray;
+        border-color: $mytheme-mid-gray;
+        color: $mytheme-near-black;
+    }
+}
+
+.btn-outline-primary {
+    color: $mytheme-primary;
+    border-color: $mytheme-primary;
+    background: transparent;
+
+    &:hover,
+    &:focus {
+        background-color: $mytheme-primary;
+        border-color: $mytheme-primary;
+        color: $mytheme-white;
+    }
+}
+
+.btn-outline-secondary {
+    color: $mytheme-dark-gray;
+    border-color: $mytheme-light-gray;
+    background: transparent;
+
+    &:hover,
+    &:focus {
+        background-color: $mytheme-light-bg;
+        border-color: $mytheme-mid-gray;
+        color: $mytheme-near-black;
+    }
+}
+
+.btn-link {
+    color: $mytheme-primary;
+    text-decoration: none;
+    padding: $mytheme-spacing-sm;
+
+    &:hover {
+        color: $mytheme-primary-dark;
+        text-decoration: underline;
+    }
+}
+
+.btn-danger {
+    --bs-btn-hover-color: #{$mytheme-white};
+    --bs-btn-active-color: #{$mytheme-white};
+    background-color: $mytheme-danger;
+    border-color: $mytheme-danger;
+    color: $mytheme-white;
+
+    &:hover,
+    &:focus {
+        background-color: darken($mytheme-danger, 8%);
+        border-color: darken($mytheme-danger, 8%);
+        color: $mytheme-white;
+    }
+}
+
+.btn-success {
+    --bs-btn-hover-color: #{$mytheme-white};
+    --bs-btn-active-color: #{$mytheme-white};
+    background-color: $mytheme-success;
+    border-color: $mytheme-success;
+    color: $mytheme-white;
+
+    &:hover,
+    &:focus {
+        background-color: darken($mytheme-success, 8%);
+        border-color: darken($mytheme-success, 8%);
+        color: $mytheme-white;
+    }
+}
+
+.btn-warning {
+    background-color: $mytheme-warning;
+    border-color: $mytheme-warning;
+    color: $mytheme-near-black;
+
+    &:hover,
+    &:focus {
+        background-color: darken($mytheme-warning, 8%);
+        border-color: darken($mytheme-warning, 8%);
+        color: $mytheme-near-black;
+    }
+}
+
+.btn-info {
+    --bs-btn-hover-color: #{$mytheme-white};
+    --bs-btn-active-color: #{$mytheme-white};
+    background-color: $mytheme-info;
+    border-color: $mytheme-info;
+    color: $mytheme-white;
+
+    &:hover,
+    &:focus {
+        background-color: darken($mytheme-info, 8%);
+        border-color: darken($mytheme-info, 8%);
+        color: $mytheme-white;
+    }
+}
+
+// Button Group
+.btn-group {
+    .btn {
+        border-radius: 0;
+
+        &:first-child {
+            border-radius: $mytheme-radius-sm 0 0 $mytheme-radius-sm;
+        }
+
+        &:last-child {
+            border-radius: 0 $mytheme-radius-sm $mytheme-radius-sm 0;
+        }
+
+        &:only-child {
+            border-radius: $mytheme-radius-sm;
+        }
+    }
+}
+
+// Icon Buttons
+.btn-icon {
+    @include mytheme-flex-center();
+    width: $mytheme-button-height;
+    height: $mytheme-button-height;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: $mytheme-radius-sm;
+    color: $mytheme-dark-gray;
+    transition: all $mytheme-transition-base;
+
+    &:hover {
+        background: $mytheme-light-bg;
+        color: $mytheme-near-black;
+    }
+
+    &--primary {
+        color: $mytheme-primary;
+
+        &:hover {
+            background: $mytheme-primary-light;
+        }
+    }
+}
+
+// Action Buttons (Edit, Delete, etc.)
+.action-menu {
+    .dropdown-toggle {
+        @include mytheme-button-ghost();
+        padding: $mytheme-spacing-xs;
+        min-height: auto;
+
+        &::after {
+            display: none;
+        }
+    }
+}

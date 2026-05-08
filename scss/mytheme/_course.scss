@@ -1,0 +1,488 @@
+// Mytheme Course View
+// RemUI-inspired course page shell, hero, drawer, and section styling.
+// ============================================================
+
+.mytheme-course-hero {
+    position: relative;
+    overflow: hidden;
+    height: 336px;
+    min-height: 336px;
+    max-height: 336px;
+    padding: 24px;
+    border-radius: $mytheme-radius-lg;
+    background-color: $mytheme-near-black;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    margin-bottom: 1.5rem;
+    border: 0;
+    box-shadow: none;
+
+    &__overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0.1) 0%, rgba(15, 23, 42, 0.88) 100%);
+    }
+
+    &__inner {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: flex-end;
+        height: 100%;
+    }
+
+    &__category {
+        margin-bottom: 0.75rem;
+
+        .badge {
+            background: rgba(255, 255, 255, 0.92);
+            color: $mytheme-dark-gray;
+            border-radius: $mytheme-radius-full;
+            padding: 0.35rem 0.7rem;
+            font-size: 0.8125rem;
+            font-weight: $mytheme-font-weight-semibold;
+        }
+    }
+
+    &__heading {
+        .page-context-header {
+            margin-bottom: 0.85rem;
+        }
+
+        .page-header-headings {
+            margin-bottom: 0;
+        }
+
+        .header-heading,
+        h1 {
+            color: $mytheme-white;
+            font-size: 2.25rem;
+            font-weight: $mytheme-font-weight-bold;
+            margin-bottom: 0;
+        }
+    }
+
+    &__teachers {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.9rem 1.1rem;
+    }
+
+    &__teacher {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        color: rgba(255, 255, 255, 0.96);
+        text-decoration: none;
+
+        &:hover {
+            color: $mytheme-white;
+            text-decoration: none;
+        }
+    }
+
+    &__teacher-avatar {
+        .userpicture,
+        .userinitials {
+            width: 32px;
+            height: 32px;
+            border: none;
+        }
+    }
+
+    &__teacher-name {
+        font-size: 1rem;
+        font-weight: $mytheme-font-weight-medium;
+    }
+
+    .header-actions-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.5rem;
+
+        .header-action {
+            .btn,
+            .btn-icon {
+                background: rgba(255, 255, 255, 0.16);
+                border: 1px solid rgba(255, 255, 255, 0.24);
+                color: $mytheme-white;
+
+                &:hover,
+                &:focus {
+                    background: rgba(255, 255, 255, 0.22);
+                    color: $mytheme-white;
+                }
+            }
+        }
+    }
+}
+
+#page-header.mytheme-course-hero {
+    border-bottom: 0;
+}
+
+#page-course-view-topics,
+#page-course-view-weeks {
+    .secondary-navigation {
+        background: transparent;
+        border-bottom: 1px solid rgba($mytheme-primary, 0.22);
+        margin-bottom: 1.5rem;
+
+        .navigation {
+            background: transparent;
+        }
+
+        .nav-tabs {
+            gap: 2rem;
+            border: none;
+        }
+
+        .nav-link {
+            padding: 0 0 0.8rem;
+            border: none;
+            border-radius: 0;
+            background: transparent;
+            position: relative;
+
+            &:hover,
+            &:focus,
+            &.active {
+                background: transparent;
+            }
+
+            &.active::after {
+                content: '';
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: -1px;
+                height: 3px;
+                border-radius: $mytheme-radius-full;
+                background: $mytheme-primary;
+            }
+        }
+    }
+
+    #region-main {
+        background: transparent;
+    }
+
+    .course-content {
+        ul.topics,
+        ul.weeks {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+
+        ul.topics > li.section,
+        ul.weeks > li.section,
+        .single-section ul.topics > li.section,
+        .single-section ul.weeks > li.section {
+            padding: 0;
+            background: transparent;
+            border: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        ul.topics > li.section .section-item,
+        ul.weeks > li.section .section-item,
+        .single-section ul.topics > li.section .section-item,
+        .single-section ul.weeks > li.section .section-item {
+            background: $mytheme-white;
+            border: 1px solid rgba($mytheme-primary, 0.14);
+            border-radius: $mytheme-radius-lg;
+            padding: 1.25rem;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+        }
+
+        .section-header {
+            margin-bottom: 1rem;
+        }
+
+        .sectionname {
+            font-size: 1.4rem;
+            font-weight: $mytheme-font-weight-semibold;
+            color: $mytheme-near-black;
+            margin-bottom: 0;
+        }
+
+        .activity.activity-wrapper {
+            padding: 0;
+
+            &:not(:last-of-type) {
+                margin-bottom: 0.9rem;
+            }
+        }
+
+        .activity-item {
+            border: 1px solid $mytheme-light-gray;
+            border-radius: $mytheme-radius-md;
+            background: $mytheme-white;
+            padding: 1rem 1.1rem;
+            box-shadow: none;
+            transition: border-color $mytheme-transition-fast, box-shadow $mytheme-transition-fast;
+
+            &:hover {
+                border-color: rgba($mytheme-primary, 0.22);
+                box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+            }
+        }
+
+        .activity-item .activityname,
+        .activity-item .instancename {
+            font-size: 1rem;
+            font-weight: $mytheme-font-weight-medium;
+        }
+
+        .activity-item .description,
+        .activity-item .automatic-completion-conditions,
+        .activity-item .activity-dates {
+            font-size: 0.95rem;
+        }
+    }
+}
+
+#theme_boost-drawers-courseindex {
+    background: $mytheme-white;
+    border-right: 1px solid rgba($mytheme-light-gray, 0.8);
+    backdrop-filter: none;
+
+    .drawerheader {
+        padding: 1rem 1rem 0.5rem;
+    }
+
+    .drawercontent {
+        padding: 0 1rem 1rem;
+    }
+
+    #courseindex-content {
+        padding: 0;
+    }
+
+    .courseindex {
+        .course-heading {
+            color: $mytheme-near-black;
+            font-weight: $mytheme-font-weight-semibold;
+            margin-bottom: 0.9rem;
+        }
+
+        .courseindex-section {
+            border: 1px solid rgba($mytheme-primary, 0.2);
+            border-radius: $mytheme-radius-md;
+            overflow: hidden;
+            margin-bottom: 0.65rem;
+            background: $mytheme-white;
+            box-shadow: none;
+        }
+
+        .courseindex-section-title {
+            padding: 0.85rem 1rem;
+            background: rgba($mytheme-primary, 0.06);
+            color: $mytheme-dark-gray;
+            font-weight: $mytheme-font-weight-semibold;
+            justify-content: space-between;
+
+            a {
+                color: inherit;
+            }
+        }
+
+        .courseindex-item-content {
+            padding: 0;
+        }
+
+        .courseindex-sectioncontent {
+            padding: 0.35rem 0;
+        }
+
+        .courseindex-item {
+            padding: 0.7rem 1rem;
+            border-radius: 0;
+            justify-content: space-between;
+            color: $mytheme-dark-gray;
+
+            &:hover {
+                background: rgba($mytheme-primary, 0.04);
+            }
+
+            &.active,
+            &.current {
+                background: rgba($mytheme-primary, 0.08);
+                color: $mytheme-primary;
+            }
+        }
+
+        .courseindex-link,
+        .courseindex-name {
+            color: inherit;
+        }
+    }
+}
+
+// ── Activity badge (forum unread count, resource type, etc.) ──
+// Moodle renders the forum unread badge as "badge rounded-pill bg-dark text-white".
+// Bootstrap 5 utility classes use CSS custom properties, so we override
+// --bs-dark-rgb on the element to make bg-dark render with the theme primary
+// colour — no !important needed.
+.activity-item .activitybadge.badge:not(.badge-none) {
+    --bs-dark-rgb: #{red($mytheme-primary)}, #{green($mytheme-primary)}, #{blue($mytheme-primary)};
+    font-size: 0.7rem;
+    font-weight: $mytheme-font-weight-semibold;
+    padding: 0.22em 0.55em;
+    vertical-align: middle;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+}
+
+// ── Dashboard summary stats card (theme-native, replaces block_dashsummary) ──
+.mytheme-dash-stats-card {
+    background: $mytheme-white;
+    border: 1px solid $mytheme-light-gray;
+    border-radius: $mytheme-radius-lg;
+    box-shadow: $mytheme-shadow-sm;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+}
+
+// ── Course summary stats card ──────────────────────────────
+.mytheme-course-stats-card {
+    background: $mytheme-white;
+    border: 1px solid $mytheme-light-gray;
+    border-radius: $mytheme-radius-lg;
+    box-shadow: $mytheme-shadow-sm;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.mytheme-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.mytheme-stat-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.mytheme-stat-icon {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: $mytheme-radius-md;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    &--enrolled {
+        background: rgba($mytheme-primary, 0.1);
+        color: $mytheme-primary;
+    }
+
+    &--completed {
+        background: rgba($mytheme-success, 0.1);
+        color: $mytheme-success;
+    }
+
+    &--inprogress {
+        background: rgba($mytheme-warning, 0.12);
+        color: $mytheme-warning;
+    }
+
+    &--yettostart {
+        background: rgba($mytheme-mid-gray, 0.12);
+        color: $mytheme-mid-gray;
+
+        svg {
+            stroke-dasharray: 3 3;
+        }
+    }
+}
+
+.mytheme-stat-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.mytheme-stat-number {
+    font-size: 1.75rem;
+    font-weight: $mytheme-font-weight-bold;
+    color: $mytheme-near-black;
+    line-height: 1;
+}
+
+.mytheme-stat-label {
+    font-size: 0.8125rem;
+    font-weight: $mytheme-font-weight-medium;
+    color: $mytheme-mid-gray;
+    white-space: normal;
+    word-break: break-word;
+}
+
+@include media-breakpoint-down(lg) {
+    .mytheme-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@include media-breakpoint-down(sm) {
+    .mytheme-course-stats-card {
+        padding: 1.1rem 1.25rem;
+    }
+
+    .mytheme-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .mytheme-stat-icon {
+        width: 42px;
+        height: 42px;
+
+        svg {
+            width: 21px;
+            height: 21px;
+        }
+    }
+
+    .mytheme-stat-number {
+        font-size: 1.4rem;
+    }
+}
+
+@include media-breakpoint-down(md) {
+    .mytheme-course-hero {
+        height: 260px;
+        min-height: 260px;
+        max-height: 260px;
+        padding: 1.2rem;
+
+        &__heading {
+            .header-heading,
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    }
+
+    #page-course-view-topics,
+    #page-course-view-weeks {
+        .secondary-navigation .nav-tabs {
+            gap: 1.25rem;
+        }
+    }
+}

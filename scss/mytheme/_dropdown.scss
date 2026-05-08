@@ -1,0 +1,318 @@
+// Mytheme Dropdowns
+// Glassmorphism effect for dropdown menus
+// ============================================================
+
+// Base Dropdown
+.dropdown-menu {
+    @include mytheme-glass();
+    border-radius: $mytheme-radius-md;
+    padding: $mytheme-spacing-sm;
+    min-width: 200px;
+    margin-top: $mytheme-spacing-sm;
+    animation: mytheme-dropdown-in 0.2s ease;
+
+    // Fallback for browsers without backdrop-filter
+    @supports not (backdrop-filter: blur(10px)) {
+        background: $mytheme-white;
+        border: 1px solid $mytheme-light-gray;
+    }
+}
+
+@keyframes mytheme-dropdown-in {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// Dropdown Items
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: $mytheme-spacing-sm;
+    padding: $mytheme-spacing-sm $mytheme-spacing-md;
+    color: $mytheme-dark-gray;
+    font-size: $mytheme-font-size-sm;
+    font-weight: $mytheme-font-weight-medium;
+    border-radius: $mytheme-radius-sm;
+    transition: all $mytheme-transition-fast;
+
+    &:hover,
+    &:focus {
+        background: rgba($mytheme-primary, 0.08);
+        color: $mytheme-primary;
+    }
+
+    &.active,
+    &:active {
+        background: $mytheme-primary;
+        color: $mytheme-white;
+    }
+
+    .icon {
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        flex-shrink: 0;
+    }
+}
+
+// Moodle/Bootstrap bridge: many menus render links inside dropdown-item wrappers.
+.dropdown-menu .dropdown-item,
+.dropdown-menu a.dropdown-item,
+.dropdown-item > a,
+.action-menu .dropdown-item,
+.action-menu a.dropdown-item,
+.usermenu .dropdown-item,
+.usermenu a.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: $mytheme-spacing-sm;
+    padding: $mytheme-spacing-sm $mytheme-spacing-md;
+    color: $mytheme-dark-gray;
+    font-size: $mytheme-font-size-sm;
+    font-weight: $mytheme-font-weight-medium;
+    border-radius: $mytheme-radius-sm;
+    transition: all $mytheme-transition-fast;
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+        background: rgba($mytheme-primary, 0.08);
+        color: $mytheme-primary;
+        text-decoration: none;
+    }
+}
+
+.dropdown-toggle,
+.btn.dropdown-toggle {
+    border-radius: $mytheme-radius-sm;
+}
+
+.dropdown.show > .dropdown-toggle,
+.show > .btn.dropdown-toggle,
+.dropdown-toggle[aria-expanded="true"] {
+    background: $mytheme-light-bg;
+    color: $mytheme-near-black;
+}
+
+// Dropdown Divider
+.dropdown-divider {
+    margin: $mytheme-spacing-sm 0;
+    border-color: rgba($mytheme-light-gray, 0.5);
+}
+
+// Dropdown Header
+.dropdown-header {
+    padding: $mytheme-spacing-sm $mytheme-spacing-md;
+    font-size: 11px;
+    font-weight: $mytheme-font-weight-semibold;
+    color: $mytheme-mid-gray;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+// Popover Container (Notifications/Messages Dropdown)
+.popover-region-container {
+    @include mytheme-glass();
+    border-radius: $mytheme-radius-lg;
+    width: 360px;
+    max-height: 480px;
+    overflow: hidden;
+    animation: mytheme-dropdown-in 0.2s ease;
+
+    @include mytheme-mobile() {
+        width: 100vw;
+        max-width: 360px;
+        right: -$mytheme-spacing-md;
+    }
+
+    @supports not (backdrop-filter: blur(10px)) {
+        background: $mytheme-white;
+        border: 1px solid $mytheme-light-gray;
+    }
+}
+
+// Popover Header
+.popover-region-header-container {
+    @include mytheme-flex-between();
+    padding: $mytheme-spacing-md;
+    border-bottom: 1px solid rgba($mytheme-light-gray, 0.5);
+
+    .popover-region-header-text {
+        font-size: $mytheme-font-size-base;
+        font-weight: $mytheme-font-weight-semibold;
+        color: $mytheme-near-black;
+    }
+
+    .popover-region-header-actions {
+        display: flex;
+        align-items: center;
+        gap: $mytheme-spacing-sm;
+
+        a {
+            color: $mytheme-mid-gray;
+            font-size: $mytheme-font-size-sm;
+            text-decoration: none;
+
+            &:hover {
+                color: $mytheme-primary;
+            }
+        }
+    }
+}
+
+// Popover Content
+.popover-region-content-container {
+    max-height: 360px;
+    overflow-y: auto;
+    padding: $mytheme-spacing-sm;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: $mytheme-light-gray;
+        border-radius: $mytheme-radius-full;
+    }
+}
+
+// Notification Item
+.notification {
+    display: flex;
+    gap: $mytheme-spacing-sm;
+    padding: $mytheme-spacing-sm;
+    border-radius: $mytheme-radius-sm;
+    transition: background $mytheme-transition-fast;
+
+    &:hover {
+        background: rgba($mytheme-primary, 0.05);
+    }
+
+    &.unread {
+        background: rgba($mytheme-primary, 0.08);
+
+        &:hover {
+            background: rgba($mytheme-primary, 0.12);
+        }
+    }
+}
+
+.notification-image {
+    flex-shrink: 0;
+
+    img {
+        width: 40px;
+        height: 40px;
+        border-radius: $mytheme-radius-full;
+        object-fit: cover;
+    }
+}
+
+.notification-content {
+    flex: 1;
+    min-width: 0;
+
+    .notification-message {
+        font-size: $mytheme-font-size-sm;
+        color: $mytheme-near-black;
+        line-height: $mytheme-line-height-tight;
+        margin-bottom: $mytheme-spacing-xs;
+    }
+
+    .notification-time {
+        font-size: 12px;
+        color: $mytheme-mid-gray;
+    }
+}
+
+// Empty State
+.popover-region-content-container .empty-message,
+.all-notifications:empty + .empty-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: $mytheme-spacing-xl;
+    text-align: center;
+    color: $mytheme-mid-gray;
+    font-size: $mytheme-font-size-sm;
+}
+
+// User Menu Dropdown
+.usermenu .dropdown-menu {
+    min-width: 240px;
+    padding: $mytheme-spacing-sm;
+
+    .dropdown-item {
+        padding: $mytheme-spacing-sm $mytheme-spacing-md;
+
+        .icon {
+            color: $mytheme-mid-gray;
+        }
+
+        &:hover .icon {
+            color: $mytheme-primary;
+        }
+    }
+
+    // User info section
+    .carousel-item.active {
+        padding: $mytheme-spacing-md;
+        text-align: center;
+        border-bottom: 1px solid rgba($mytheme-light-gray, 0.5);
+        margin-bottom: $mytheme-spacing-sm;
+
+        .userpicture {
+            width: 64px;
+            height: 64px;
+            margin-bottom: $mytheme-spacing-sm;
+        }
+
+        .meta.viewprofile {
+            font-weight: $mytheme-font-weight-semibold;
+            color: $mytheme-near-black;
+        }
+
+        .meta.role,
+        .meta.context {
+            font-size: $mytheme-font-size-sm;
+            color: $mytheme-mid-gray;
+        }
+    }
+}
+
+// Context Menu (Right-click menus)
+.context-menu {
+    @include mytheme-glass();
+    border-radius: $mytheme-radius-md;
+    padding: $mytheme-spacing-sm;
+    min-width: 180px;
+
+    .context-menu-item {
+        @extend .dropdown-item;
+    }
+}
+
+// Action Menu Dropdown
+.action-menu .dropdown-menu {
+    min-width: 160px;
+}
+
+.dropdown-menu .icon,
+.dropdown-item .icon,
+.dropdown-item > a .icon {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex-shrink: 0;
+}

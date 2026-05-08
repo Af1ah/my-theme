@@ -1,0 +1,10 @@
+{{!
+    @template core_course/coursecards
+    Mytheme override — Responsive CSS grid card container.
+    Slots: $classes (extra CSS class on wrapper)
+}}
+<div class="mytheme-course-grid {{$classes}}{{/classes}}" data-region="card-deck" role="list">
+    {{#courses}}
+        {{> core_course/coursecard }}
+    {{/courses}}
+</div>

@@ -1,0 +1,255 @@
+// Mytheme Sidebar / Drawer
+// Glassmorphism effect for mobile/collapsed navigation
+// ============================================================
+
+// Drawer Base
+.drawer {
+    background: $mytheme-white;
+    border-right: 1px solid $mytheme-light-gray;
+    width: $mytheme-sidebar-width;
+    transition: all $mytheme-transition-base;
+
+    // Glass effect for mobile drawer
+    @include mytheme-mobile() {
+        @include mytheme-glass-solid();
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        z-index: $mytheme-z-fixed;
+        transform: translateX(-100%);
+
+        &.show {
+            transform: translateX(0);
+        }
+    }
+}
+
+// Drawer Backdrop (Mobile)
+.drawer-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba($mytheme-near-black, 0.3);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: $mytheme-z-fixed - 1;
+    opacity: 0;
+    visibility: hidden;
+    transition: all $mytheme-transition-base;
+
+    &.show {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+// Drawer Header
+.drawer-header {
+    @include mytheme-flex-between();
+    padding: $mytheme-spacing-md $mytheme-spacing-lg;
+    border-bottom: 1px solid $mytheme-light-gray;
+
+    .drawer-title {
+        font-size: $mytheme-font-size-lg;
+        font-weight: $mytheme-font-weight-semibold;
+        color: $mytheme-near-black;
+    }
+
+    .drawer-close {
+        @include mytheme-flex-center();
+        width: 32px;
+        height: 32px;
+        background: transparent;
+        border: none;
+        border-radius: $mytheme-radius-sm;
+        color: $mytheme-mid-gray;
+        cursor: pointer;
+        transition: all $mytheme-transition-fast;
+
+        &:hover {
+            background: $mytheme-light-bg;
+            color: $mytheme-near-black;
+        }
+    }
+}
+
+// Drawer Content
+.drawer-content {
+    padding: $mytheme-spacing-md;
+    overflow-y: auto;
+    height: calc(100% - 64px);
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: $mytheme-light-gray;
+        border-radius: $mytheme-radius-full;
+    }
+}
+
+// Navigation Menu in Drawer
+.drawer-navigation {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.drawer-nav-item {
+    margin-bottom: $mytheme-spacing-xs;
+}
+
+.drawer-nav-link {
+    display: flex;
+    align-items: center;
+    gap: $mytheme-spacing-sm;
+    padding: $mytheme-spacing-sm $mytheme-spacing-md;
+    color: $mytheme-dark-gray;
+    font-size: 1rem;
+    font-weight: $mytheme-font-weight-medium;
+    border-radius: $mytheme-radius-sm;
+    text-decoration: none;
+    transition: all $mytheme-transition-fast;
+
+    .nav-icon {
+        @include mytheme-flex-center();
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+    }
+
+    &:hover {
+        background: $mytheme-light-bg;
+        color: $mytheme-primary;
+    }
+
+    &.active {
+        background: $mytheme-primary-light;
+        color: $mytheme-primary;
+        font-weight: $mytheme-font-weight-semibold;
+    }
+}
+
+// Drawer Section
+.drawer-section {
+    margin-bottom: $mytheme-spacing-lg;
+
+    &-title {
+        padding: $mytheme-spacing-sm $mytheme-spacing-md;
+        font-size: 11px;
+        font-weight: $mytheme-font-weight-semibold;
+        color: $mytheme-mid-gray;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+}
+
+// Course Index Drawer
+#theme_boost-drawers-courseindex {
+    @include mytheme-glass-solid();
+    border-right: 1px solid rgba($mytheme-light-gray, 0.5);
+
+    .courseindex {
+        padding: $mytheme-spacing-md;
+    }
+
+    .courseindex-item {
+        padding: $mytheme-spacing-sm $mytheme-spacing-md;
+        border-radius: $mytheme-radius-sm;
+        transition: background $mytheme-transition-fast;
+
+        &:hover {
+            background: rgba($mytheme-primary, 0.05);
+        }
+
+        &.active {
+            background: rgba($mytheme-primary, 0.1);
+        }
+    }
+}
+
+// Block Drawer
+#theme_boost-drawers-blocks {
+    @include mytheme-glass-solid();
+    border-left: 1px solid rgba($mytheme-light-gray, 0.5);
+
+    @include mytheme-mobile() {
+        border-left: none;
+        border-top: 1px solid rgba($mytheme-light-gray, 0.5);
+    }
+}
+
+// Drawer Toggle Button
+[data-action="toggle-drawer"] {
+    @include mytheme-flex-center();
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    border-radius: $mytheme-radius-sm;
+    color: $mytheme-dark-gray;
+    cursor: pointer;
+    transition: all $mytheme-transition-base;
+
+    &:hover {
+        background: $mytheme-light-bg;
+        color: $mytheme-primary;
+    }
+
+    .icon {
+        margin: 0;
+    }
+}
+
+// Collapsed Drawer (Desktop)
+.drawer-left-toggle .drawer {
+    @include mytheme-desktop() {
+        width: $mytheme-sidebar-collapsed-width;
+
+        .drawer-nav-link {
+            justify-content: center;
+            padding: $mytheme-spacing-sm;
+
+            span:not(.nav-icon) {
+                display: none;
+            }
+        }
+
+        &:hover {
+            width: $mytheme-sidebar-width;
+
+            .drawer-nav-link {
+                justify-content: flex-start;
+                padding: $mytheme-spacing-sm $mytheme-spacing-md;
+
+                span:not(.nav-icon) {
+                    display: inline;
+                }
+            }
+        }
+    }
+}
+
+// Message Drawer
+[data-region="message-drawer"] {
+    @include mytheme-glass-solid();
+    border-left: 1px solid rgba($mytheme-light-gray, 0.5);
+    box-shadow: $mytheme-shadow-xl;
+
+    .header-container {
+        padding: $mytheme-spacing-md;
+        border-bottom: 1px solid rgba($mytheme-light-gray, 0.5);
+    }
+
+    .body-container {
+        padding: 0;
+    }
+}

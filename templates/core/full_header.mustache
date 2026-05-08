@@ -1,0 +1,207 @@
+{{!
+    @template core/full_header
+    Mytheme override - default full header with a RemUI-inspired course hero on course view pages.
+}}
+{{#pageheadingbutton}}
+<div class="d-flex reset-pagebutton-wrapper">
+    {{{pageheadingbutton}}}
+</div>
+{{/pageheadingbutton}}
+
+{{#mythemecoursehero}}
+<header id="page-header" class="header-maxwidth d-print-none mytheme-course-hero" data-for="page-heading" {{#courseimage}}style="background-image: url('{{courseimage}}');"{{/courseimage}}>
+    <div class="mytheme-course-hero__overlay"></div>
+    <div class="w-100 mytheme-course-hero__inner">
+        <div class="d-flex align-items-end justify-content-between flex-wrap gap-3">
+            <div class="mytheme-course-hero__content">
+                {{#categoryname}}
+                <div class="mytheme-course-hero__category">
+                    <span class="badge">{{{categoryname}}}</span>
+                </div>
+                {{/categoryname}}
+
+                {{#contextheader}}
+                <div class="mytheme-course-hero__heading">
+                    {{{contextheader}}}
+                </div>
+                {{/contextheader}}
+
+                {{#teachers}}
+                <div class="mytheme-course-hero__teachers">
+                    {{#instructors}}
+                    <a class="mytheme-course-hero__teacher" href="{{teacherprofileurl}}" title="{{name}}">
+                        <span class="mytheme-course-hero__teacher-avatar">{{{avatar}}}</span>
+                        <span class="mytheme-course-hero__teacher-name">{{name}}</span>
+                    </a>
+                    {{/instructors}}
+                </div>
+                {{/teachers}}
+            </div>
+
+            <div class="header-actions-container" data-region="header-actions-container">
+                {{#headeractions}}
+                <div class="header-action">{{{.}}}</div>
+                {{/headeractions}}
+            </div>
+        </div>
+    </div>
+</header>
+{{/mythemecoursehero}}
+
+{{#coursesummarystats}}
+<div class="mytheme-course-stats-card">
+    <div class="mytheme-stats-grid">
+        <div class="mytheme-stat-item">
+            <div class="mytheme-stat-icon mytheme-stat-icon--enrolled">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    <path d="M21 21v-2a4 4 0 0 0-3-3.87"/>
+                </svg>
+            </div>
+            <div class="mytheme-stat-body">
+                <span class="mytheme-stat-number">{{enrolled}}</span>
+                <span class="mytheme-stat-label">{{#str}} coursestat_enrolled, theme_mytheme {{/str}}</span>
+            </div>
+        </div>
+
+        <div class="mytheme-stat-item">
+            <div class="mytheme-stat-icon mytheme-stat-icon--completed">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+            </div>
+            <div class="mytheme-stat-body">
+                <span class="mytheme-stat-number">{{completed}}</span>
+                <span class="mytheme-stat-label">{{#str}} coursestat_completed, theme_mytheme {{/str}}</span>
+            </div>
+        </div>
+
+        <div class="mytheme-stat-item">
+            <div class="mytheme-stat-icon mytheme-stat-icon--inprogress">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                </svg>
+            </div>
+            <div class="mytheme-stat-body">
+                <span class="mytheme-stat-number">{{inprogress}}</span>
+                <span class="mytheme-stat-label">{{#str}} coursestat_inprogress, theme_mytheme {{/str}}</span>
+            </div>
+        </div>
+
+        <div class="mytheme-stat-item">
+            <div class="mytheme-stat-icon mytheme-stat-icon--yettostart">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                </svg>
+            </div>
+            <div class="mytheme-stat-body">
+                <span class="mytheme-stat-number">{{yettostart}}</span>
+                <span class="mytheme-stat-label">{{#str}} coursestat_yettostart, theme_mytheme {{/str}}</span>
+            </div>
+        </div>
+    </div>
+</div>
+{{/coursesummarystats}}
+
+{{#mytheme_dashstats}}
+<div class="mytheme-dash-stats-card">
+    <div class="mytheme-stats-grid">
+        <div class="mytheme-stat-item">
+            <div class="mytheme-stat-icon mytheme-stat-icon--enrolled">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+            </div>
+            <div class="mytheme-stat-body">
+                <span class="mytheme-stat-number">{{enrolled}}</span>
+                <span class="mytheme-stat-label">{{#str}} dashstat_enrolled, theme_mytheme {{/str}}</span>
+            </div>
+        </div>
+
+        <div class="mytheme-stat-item">
+            <div class="mytheme-stat-icon mytheme-stat-icon--completed">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+            </div>
+            <div class="mytheme-stat-body">
+                <span class="mytheme-stat-number">{{completed}}</span>
+                <span class="mytheme-stat-label">{{#str}} dashstat_completed, theme_mytheme {{/str}}</span>
+            </div>
+        </div>
+
+        <div class="mytheme-stat-item">
+            <div class="mytheme-stat-icon mytheme-stat-icon--inprogress">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 11 12 14 22 4"/>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+            </div>
+            <div class="mytheme-stat-body">
+                <span class="mytheme-stat-number">{{activities}}</span>
+                <span class="mytheme-stat-label">{{#str}} dashstat_activities, theme_mytheme {{/str}}</span>
+            </div>
+        </div>
+
+        <div class="mytheme-stat-item">
+            <div class="mytheme-stat-icon mytheme-stat-icon--yettostart">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+            </div>
+            <div class="mytheme-stat-body">
+                <span class="mytheme-stat-number">{{due}}</span>
+                <span class="mytheme-stat-label">{{#str}} dashstat_due, theme_mytheme {{/str}}</span>
+            </div>
+        </div>
+    </div>
+</div>
+{{/mytheme_dashstats}}
+
+{{^mythemecoursehero}}
+<header id="page-header" class="header-maxwidth d-print-none" data-for="page-heading">
+    <div class="w-100">
+        <div class="d-flex flex-wrap">
+            {{#hasnavbar}}
+            <div id="page-navbar">
+                {{{navbar}}}
+            </div>
+            {{/hasnavbar}}
+            <div id="course-header">
+                {{{courseheader}}}
+            </div>
+        </div>
+        <div class="d-flex align-items-center">
+            <div class="me-auto d-flex flex-column">
+                {{#contextheader}}
+                <div>
+                    {{{contextheader}}}
+                </div>
+                {{/contextheader}}
+                <div>
+                    {{> core/welcome }}
+                </div>
+            </div>
+            <div class="header-actions-container ms-auto" data-region="header-actions-container">
+                {{#headeractions}}
+                <div class="header-action ms-2">{{{.}}}</div>
+                {{/headeractions}}
+            </div>
+        </div>
+        <div class="header-extras-container ms-auto" data-region="header-extras-container">
+            {{#headerextras}}
+            <div class="header-extra ms-2">{{{.}}}</div>
+            {{/headerextras}}
+        </div>
+    </div>
+</header>
+{{/mythemecoursehero}}

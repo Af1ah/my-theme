@@ -1,0 +1,66 @@
+{{!
+    @template theme_boost/navbar
+    Mytheme override — Modern RemUI-style navbar using Boost data model.
+    Compatible with Moodle 4.x / 5.x (Bootstrap 5, no RemUI-specific vars).
+}}
+<nav class="navbar fixed-top navbar-expand mytheme-navbar" aria-label="{{#str}}sitemenubar, admin{{/str}}">
+
+    {{! Mobile drawer toggle — Boost default }}
+    <button class="navbar-toggler aabtn d-block d-md-none px-1 my-1 border-0"
+        data-toggler="drawers" data-action="toggle" data-target="theme_boost-drawers-primary">
+        <span class="navbar-toggler-icon"></span>
+        <span class="visually-hidden">{{#str}}sidepanel, core{{/str}}</span>
+    </button>
+
+    {{! Brand / Logo }}
+    <a href="{{{ config.homeurl }}}" class="navbar-brand mytheme-brand d-none d-lg-flex align-items-center me-4"
+        title="{{ sitename }}" aria-label="{{ sitename }}">
+        {{# output.should_display_navbar_logo }}
+            <img src="{{output.get_compact_logo_url}}" class="mytheme-logo" alt="{{sitename}}">
+        {{/ output.should_display_navbar_logo }}
+        {{^ output.should_display_navbar_logo }}
+            <span class="mytheme-sitename">{{{ sitename }}}</span>
+        {{/ output.should_display_navbar_logo }}
+    </a>
+
+    {{! Primary Navigation (site menu) }}
+    {{#primarymoremenu}}
+        <div class="primary-navigation d-none d-lg-flex align-items-center">
+            {{> core/moremenu}}
+        </div>
+    {{/primarymoremenu}}
+
+    {{! Right-side user navigation }}
+    <div id="usernavigation" class="navbar-nav ms-auto d-flex align-items-center h-100">
+
+        {{! Global search }}
+        {{# output.search_box }}
+            <div class="mytheme-nav-search me-1">
+                {{{ output.search_box }}}
+            </div>
+        {{/output.search_box}}
+
+        {{! Language menu }}
+        {{#langmenu}}
+            {{> theme_boost/language_menu }}
+        {{/langmenu}}
+
+        {{! Edit mode switch }}
+        {{{ output.edit_switch }}}
+
+        {{! Notifications, messages, etc. }}
+        {{# output.navbar_plugin_output }}
+            {{{ . }}}
+        {{/output.navbar_plugin_output}}
+
+        {{! User menu }}
+        {{#usermenu}}
+            <div class="d-flex align-items-stretch usermenu-container" data-region="usermenu">
+                {{> core/user_menu }}
+            </div>
+        {{/usermenu}}
+
+    </div>
+</nav>
+
+{{> theme_boost/primary-drawer-mobile }}

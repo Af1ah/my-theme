@@ -1,0 +1,119 @@
+{{!
+    @template block_myoverview/nav-grouping-selector
+    Mytheme override - render grouping options as RemUI-style tabs while preserving core filters.
+}}
+{{#displaygroupingselector}}
+<div class="mytheme-myoverview-grouping" role="tablist" aria-label="{{#str}} aria:groupingdropdown, block_myoverview {{/str}}">
+    {{#displaygroupingallincludinghidden}}
+    <a class="mytheme-filter-tab {{#allincludinghidden}}active{{/allincludinghidden}}"
+        href="#"
+        data-filter="grouping"
+        data-value="allincludinghidden"
+        data-pref="allincludinghidden"
+        aria-controls="courses-view-{{uniqid}}"
+        role="tab"
+        {{#allincludinghidden}}aria-current="true"{{/allincludinghidden}}>
+        {{#str}} allincludinghidden, block_myoverview {{/str}}
+    </a>
+    {{/displaygroupingallincludinghidden}}
+
+    {{#displaygroupingall}}
+    <a class="mytheme-filter-tab {{#all}}active{{/all}}"
+        href="#"
+        data-filter="grouping"
+        data-value="all"
+        data-pref="all"
+        aria-controls="courses-view-{{uniqid}}"
+        role="tab"
+        {{#all}}aria-current="true"{{/all}}>
+        {{#str}} all, block_myoverview {{/str}}
+    </a>
+    {{/displaygroupingall}}
+
+    {{#displaygroupinginprogress}}
+    <a class="mytheme-filter-tab {{#inprogress}}active{{/inprogress}}"
+        href="#"
+        data-filter="grouping"
+        data-value="inprogress"
+        data-pref="inprogress"
+        aria-controls="courses-view-{{uniqid}}"
+        role="tab"
+        {{#inprogress}}aria-current="true"{{/inprogress}}>
+        {{#str}} inprogress, block_myoverview {{/str}}
+    </a>
+    {{/displaygroupinginprogress}}
+
+    {{#displaygroupingfuture}}
+    <a class="mytheme-filter-tab {{#future}}active{{/future}}"
+        href="#"
+        data-filter="grouping"
+        data-value="future"
+        data-pref="future"
+        aria-controls="courses-view-{{uniqid}}"
+        role="tab"
+        {{#future}}aria-current="true"{{/future}}>
+        {{#str}} future, block_myoverview {{/str}}
+    </a>
+    {{/displaygroupingfuture}}
+
+    {{#displaygroupingpast}}
+    <a class="mytheme-filter-tab {{#past}}active{{/past}}"
+        href="#"
+        data-filter="grouping"
+        data-value="past"
+        data-pref="past"
+        aria-controls="courses-view-{{uniqid}}"
+        role="tab"
+        {{#past}}aria-current="true"{{/past}}>
+        {{#str}} past, block_myoverview {{/str}}
+    </a>
+    {{/displaygroupingpast}}
+
+    {{#displaygroupingfavourites}}
+    <a class="mytheme-filter-tab {{#favourites}}active{{/favourites}}"
+        href="#"
+        data-filter="grouping"
+        data-value="favourites"
+        data-pref="favourites"
+        aria-controls="courses-view-{{uniqid}}"
+        role="tab"
+        {{#favourites}}aria-current="true"{{/favourites}}>
+        {{#str}} favourites, block_myoverview {{/str}}
+    </a>
+    {{/displaygroupingfavourites}}
+
+    {{#displaygroupinghidden}}
+    <a class="mytheme-filter-tab {{#hidden}}active{{/hidden}}"
+        href="#"
+        data-filter="grouping"
+        data-value="hidden"
+        data-pref="hidden"
+        aria-controls="courses-view-{{uniqid}}"
+        role="tab"
+        {{#hidden}}aria-current="true"{{/hidden}}>
+        {{#str}} hiddencourses, block_myoverview {{/str}}
+    </a>
+    {{/displaygroupinghidden}}
+
+    {{#displaygroupingcustomfield}}
+        {{#customfieldvalues}}
+        <a class="mytheme-filter-tab {{#active}}active{{/active}}"
+            href="#"
+            data-filter="grouping"
+            data-value="customfield"
+            data-pref="customfield"
+            data-customfieldvalue="{{value}}"
+            aria-controls="courses-view-{{uniqid}}"
+            role="tab"
+            {{#active}}aria-current="true"{{/active}}>
+            {{name}}
+        </a>
+        {{/customfieldvalues}}
+    {{/displaygroupingcustomfield}}
+</div>
+{{/displaygroupingselector}}
+{{^displaygroupingselector}}
+<div class="mb-1 me-auto">
+    <span class="filler">&nbsp;</span>
+</div>
+{{/displaygroupingselector}}

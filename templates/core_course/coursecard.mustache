@@ -1,0 +1,83 @@
+{{!
+    @template core_course/coursecard
+    Mytheme override - RemUI-inspired course card.
+    Slots: $menu, $progress, $coursename, $coursecategory, $divider
+}}
+<div class="dashboard-card mytheme-course-card" role="listitem"
+    data-region="course-content"
+    data-course-id="{{{id}}}">
+
+    <div class="dashboard-card-img edw-course-img-wrapper"
+        style='background-image: url("{{{courseimage}}}");'>
+        <a href="{{viewurl}}" class="view-course-url" tabindex="-1" aria-label="{{{fullname}}}"></a>
+        <div class="card-img-icons-wrapper d-flex align-items-center gap-1 p-2">
+            {{> core_course/favouriteicon }}
+            {{^visible}}
+                <span class="mytheme-hidden-badge" title="{{#str}}hiddenfromstudents, core{{/str}}">
+                    <i class="fa fa-eye-slash" aria-hidden="true"></i>
+                </span>
+            {{/visible}}
+            {{$menu}}{{/menu}}
+        </div>
+    </div>
+
+    <div class="card-body course-info-container d-flex flex-column justify-content-between"
+        id="course-info-container-{{id}}-{{uniqid}}">
+
+        <div class="edw-card-design-hd d-flex flex-column gap-3">
+
+            <div class="mytheme-card-meta d-flex align-items-center flex-wrap gap-1">
+                <span class="mytheme-category-badge" title="{{{coursecategory}}}">
+                    {{$coursecategory}}{{/coursecategory}}
+                </span>
+                {{$divider}}{{/divider}}
+                {{#showshortname}}
+                    <span class="mytheme-shortname text-muted">
+                        <span class="visually-hidden">{{#str}}aria:courseshortname, core_course{{/str}}</span>
+                        {{{shortname}}}
+                    </span>
+                {{/showshortname}}
+            </div>
+
+            <a href="{{viewurl}}" class="coursename aalink text-decoration-none ellipsis ellipsis-3"
+                title="{{{fullname}}}">
+                <span class="visually-hidden">{{#str}}aria:coursename, core_course{{/str}}</span>
+                {{$coursename}}{{{fullname}}}{{/coursename}}
+            </a>
+
+            {{#instructor}}
+                <div class="mytheme-instructor-row d-flex align-items-center gap-2">
+                    <a href="{{url}}" class="d-flex align-items-center gap-1 text-decoration-none"
+                        aria-label="{{name}}" title="{{{name}}}">
+                        <img src="{{picture}}" class="rounded-circle mytheme-avatar" alt="{{name}}" loading="lazy">
+                        <span class="mytheme-instructor-name">{{name}}</span>
+                    </a>
+                    {{#instructorcount}}
+                        <span class="mytheme-instructor-count">+{{instructorcount}}</span>
+                    {{/instructorcount}}
+                </div>
+            {{/instructor}}
+            {{^instructor}}
+                {{#contacts}}
+                    <div class="mytheme-teacher-row d-flex align-items-center gap-2">
+                        <span class="mytheme-teacher-icon" aria-hidden="true">
+                            <i class="fa fa-user-circle"></i>
+                        </span>
+                        <span class="mytheme-teacher-name" title="{{fullname}}">{{fullname}}</span>
+                    </div>
+                {{/contacts}}
+            {{/instructor}}
+
+        </div>
+
+        <div class="edw-card-design-ft d-flex flex-column gap-2 mt-3">
+            <div class="progress-data-wrapper">
+                {{$progress}}{{/progress}}
+            </div>
+            <a class="mytheme-view-btn align-self-end" href="{{viewurl}}">
+                {{#str}}viewcoursecta, theme_mytheme{{/str}}
+            </a>
+        </div>
+
+    </div>
+</div>

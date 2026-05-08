@@ -1,0 +1,448 @@
+// Mytheme Base Styles
+// Global styles, typography, and layout
+// ============================================================
+
+// Global Reset & Base
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: $mytheme-font-family;
+    font-size: $mytheme-font-size-base;
+    font-weight: $mytheme-font-weight-normal;
+    line-height: $mytheme-line-height-base;
+    color: $mytheme-dark-gray;
+    background: $mytheme-light-bg;
+}
+
+// Typography
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+    font-family: $mytheme-font-family;
+    font-weight: $mytheme-font-weight-bold;
+    color: $mytheme-near-black;
+    line-height: $mytheme-line-height-tight;
+    margin-bottom: $mytheme-spacing-md;
+}
+
+h1,
+.h1 {
+    font-size: 2.25rem;
+}
+
+h2,
+.h2 {
+    font-size: 1.75rem;
+}
+
+h3,
+.h3 {
+    font-size: 1.5rem;
+}
+
+h4,
+.h4 {
+    font-size: 1.25rem;
+}
+
+h5,
+.h5 {
+    font-size: 1.125rem;
+}
+
+h6,
+.h6 {
+    font-size: 1rem;
+}
+
+p {
+    margin-bottom: $mytheme-spacing-md;
+}
+
+a {
+    color: $mytheme-primary;
+    text-decoration: none;
+    transition: color $mytheme-transition-fast;
+
+    &:hover {
+        color: $mytheme-primary-dark;
+        text-decoration: underline;
+    }
+}
+
+// Selection
+::selection {
+    background: rgba($mytheme-primary, 0.2);
+    color: $mytheme-near-black;
+}
+
+// Focus Visible
+:focus-visible {
+    outline: 2px solid $mytheme-primary;
+    outline-offset: 2px;
+}
+
+// Lists
+ul,
+ol {
+    padding-left: $mytheme-spacing-lg;
+    margin-bottom: $mytheme-spacing-md;
+}
+
+// Code
+code {
+    font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+    font-size: 0.875em;
+    color: $mytheme-danger;
+    background: rgba($mytheme-danger, 0.08);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+pre {
+    font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+    font-size: 0.875rem;
+    background: $mytheme-near-black;
+    color: $mytheme-light-bg;
+    padding: $mytheme-spacing-md;
+    border-radius: $mytheme-radius-md;
+    overflow-x: auto;
+}
+
+// Tables
+table {
+    width: 100%;
+    margin-bottom: $mytheme-spacing-md;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: $mytheme-spacing-sm $mytheme-spacing-md;
+    text-align: left;
+    border-bottom: 1px solid $mytheme-light-gray;
+}
+
+th {
+    font-weight: $mytheme-font-weight-semibold;
+    color: $mytheme-near-black;
+    background: $mytheme-light-bg;
+}
+
+// HR
+hr {
+    border: none;
+    border-top: 1px solid $mytheme-light-gray;
+    margin: $mytheme-spacing-lg 0;
+}
+
+// Layout
+#page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#page-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+#page.drawers {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - #{$mytheme-navbar-height});
+}
+
+#page.drawers .main-inner {
+    flex: 1 0 auto;
+}
+
+#page-content {
+    padding: $mytheme-spacing-lg;
+    max-width: $mytheme-content-max-width;
+    margin: 0 auto;
+    width: 100%;
+    flex: 1 0 auto;
+
+    @include mytheme-mobile() {
+        padding: $mytheme-spacing-md;
+    }
+}
+
+// Region Main — just a white container, no card effect.
+// Individual blocks/cards inside handle their own appearance.
+#region-main {
+    background-color: $mytheme-white;
+    padding: $mytheme-spacing-lg;
+    min-height: 400px;
+
+    @include mytheme-mobile() {
+        padding: $mytheme-spacing-md;
+    }
+}
+
+// On dashboard and mycourses the region-main should be transparent so
+// each block card floats directly on the gray page background — same
+// approach as Moove.
+.pagelayout-mydashboard,
+.pagelayout-mycourses {
+    #region-main {
+        background-color: transparent;
+        padding: 0;
+    }
+}
+
+.pagelayout-mycourses {
+    #page-content {
+        padding-top: 0.5rem;
+    }
+
+    @include mytheme-mobile() {
+        #page-content {
+            padding: 0.5rem;
+        }
+    }
+
+    #page-header {
+        padding: 0;
+        border-bottom: 0;
+        background: transparent;
+    }
+
+    .header-maxwidth {
+        padding: 0;
+    }
+
+    .page-header-headings h1 {
+        margin-bottom: 0;
+    }
+
+    hr,
+    .header-maxwidth,
+    .page-context-header {
+        margin-bottom: 0;
+    }
+}
+
+// Page Header
+#page-header {
+    padding: $mytheme-spacing-lg;
+    background: $mytheme-white;
+    border-bottom: 1px solid $mytheme-light-gray;
+
+    .page-header-headings {
+        h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+    }
+
+    @include mytheme-mobile() {
+        padding: $mytheme-spacing-md;
+
+        .page-header-headings h1 {
+            font-size: 1.75rem;
+        }
+    }
+}
+
+// Activity Header
+.activity-header {
+    padding: $mytheme-spacing-md 0;
+    margin-bottom: $mytheme-spacing-md;
+    border-bottom: 1px solid $mytheme-light-gray;
+}
+
+// Footer
+#page-footer {
+    background: $mytheme-white;
+    border-top: 1px solid $mytheme-light-gray;
+    padding: $mytheme-spacing-lg;
+    margin-top: auto;
+    flex-shrink: 0;
+
+    .footer-content-debugging {
+        font-size: $mytheme-font-size-sm;
+        color: $mytheme-mid-gray;
+    }
+}
+
+// Boost floating footer buttons (? help + communication)
+.btn-footer-popover,
+.btn-footer-communication {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    transition: all $mytheme-transition-base;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+}
+
+.btn-footer-popover {
+    background: $mytheme-primary;
+    color: $mytheme-white;
+
+    &:hover,
+    &:focus {
+        background: $mytheme-primary-dark;
+        color: $mytheme-white;
+        box-shadow: 0 6px 16px rgba($mytheme-primary, 0.35);
+    }
+
+    .icon {
+        color: $mytheme-white;
+        filter: brightness(0) invert(1);
+    }
+}
+
+.btn-footer-communication {
+    background: $mytheme-primary;
+    color: $mytheme-white;
+
+    &:hover,
+    &:focus {
+        background: $mytheme-primary-dark;
+        color: $mytheme-white;
+    }
+}
+
+// Container overrides
+.container-fluid {
+    max-width: $mytheme-content-max-width;
+    padding-left: $mytheme-spacing-lg;
+    padding-right: $mytheme-spacing-lg;
+
+    @include mytheme-mobile() {
+        padding-left: $mytheme-spacing-md;
+        padding-right: $mytheme-spacing-md;
+    }
+}
+
+// Row adjustments
+.row {
+    margin-left: -$mytheme-spacing-md;
+    margin-right: -$mytheme-spacing-md;
+
+    > [class*="col-"] {
+        padding-left: $mytheme-spacing-md;
+        padding-right: $mytheme-spacing-md;
+    }
+}
+
+// Utility Classes
+.mytheme-container {
+    max-width: $mytheme-content-max-width;
+    margin: 0 auto;
+    padding: 0 $mytheme-spacing-lg;
+
+    @include mytheme-mobile() {
+        padding: 0 $mytheme-spacing-md;
+    }
+}
+
+.mytheme-section {
+    padding: $mytheme-spacing-xl 0;
+}
+
+.mytheme-text-muted {
+    color: $mytheme-mid-gray;
+}
+
+.mytheme-text-primary {
+    color: $mytheme-primary;
+}
+
+.mytheme-bg-light {
+    background: $mytheme-light-bg;
+}
+
+.mytheme-bg-white {
+    background: $mytheme-white;
+}
+
+// Spacing utilities
+@each $name, $size in (
+    'xs': $mytheme-spacing-xs,
+    'sm': $mytheme-spacing-sm,
+    'md': $mytheme-spacing-md,
+    'lg': $mytheme-spacing-lg,
+    'xl': $mytheme-spacing-xl
+) {
+    .mytheme-mt-#{$name} {
+        margin-top: $size;
+    }
+
+    .mytheme-mb-#{$name} {
+        margin-bottom: $size;
+    }
+
+    .mytheme-ml-#{$name} {
+        margin-left: $size;
+    }
+
+    .mytheme-mr-#{$name} {
+        margin-right: $size;
+    }
+
+    .mytheme-mx-#{$name} {
+        margin-left: $size;
+        margin-right: $size;
+    }
+
+    .mytheme-my-#{$name} {
+        margin-top: $size;
+        margin-bottom: $size;
+    }
+
+    .mytheme-pt-#{$name} {
+        padding-top: $size;
+    }
+
+    .mytheme-pb-#{$name} {
+        padding-bottom: $size;
+    }
+
+    .mytheme-pl-#{$name} {
+        padding-left: $size;
+    }
+
+    .mytheme-pr-#{$name} {
+        padding-right: $size;
+    }
+
+    .mytheme-px-#{$name} {
+        padding-left: $size;
+        padding-right: $size;
+    }
+
+    .mytheme-py-#{$name} {
+        padding-top: $size;
+        padding-bottom: $size;
+    }
+}

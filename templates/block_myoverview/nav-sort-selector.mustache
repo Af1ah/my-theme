@@ -1,0 +1,41 @@
+{{!
+    @template block_myoverview/nav-sort-selector
+    Mytheme override - compact sort selector.
+}}
+<div class="mytheme-myoverview-sort">
+    <div class="dropdown">
+        <button id="sortingdropdown" type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-label="{{#str}} aria:sortingdropdown, block_myoverview {{/str}}">
+            <span class="mytheme-sort-prefix">{{#str}}sortby, core{{/str}}</span>
+            <span data-active-item-text>
+                {{#title}}{{#str}} sortbytitle, block_myoverview {{/str}}{{/title}}
+                {{#lastaccessed}}{{#str}} sortbylastaccessed, block_myoverview {{/str}}{{/lastaccessed}}
+                {{#shortname}}{{#str}} sortbyshortname, block_myoverview {{/str}}{{/shortname}}
+                {{#startdate}}{{#str}} sortbystartdate, block_myoverview {{/str}}{{/startdate}}
+            </span>
+        </button>
+        <ul class="dropdown-menu" role="menu" data-show-active-item data-skip-active-class="true" aria-labelledby="sortingdropdown">
+            <li>
+                <a class="dropdown-item" href="#" data-filter="sort" data-pref="title" data-value="fullname" aria-controls="courses-view-{{uniqid}}" role="menuitem" {{#title}}aria-current="true"{{/title}}>
+                    {{#str}} sortbytitle, block_myoverview {{/str}}
+                </a>
+            </li>
+            {{#showsortbyshortname}}
+            <li>
+                <a class="dropdown-item" href="#" data-filter="sort" data-pref="shortname" data-value="shortname" aria-controls="courses-view-{{uniqid}}" role="menuitem" {{#shortname}}aria-current="true"{{/shortname}}>
+                    {{#str}} sortbyshortname, block_myoverview {{/str}}
+                </a>
+            </li>
+            {{/showsortbyshortname}}
+            <li>
+                <a class="dropdown-item" href="#" data-filter="sort" data-pref="lastaccessed" data-value="ul.timeaccess desc" aria-controls="courses-view-{{uniqid}}" role="menuitem" {{#lastaccessed}}aria-current="true"{{/lastaccessed}}>
+                    {{#str}} sortbylastaccessed, block_myoverview {{/str}}
+                </a>
+            </li>
+            <li>
+                <a class="dropdown-item" href="#" data-filter="sort" data-pref="startdate" data-value="startdate" aria-controls="courses-view-{{uniqid}}" role="menuitem" {{#startdate}}aria-current="true"{{/startdate}}>
+                    {{#str}} sortbystartdate, block_myoverview {{/str}}
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>

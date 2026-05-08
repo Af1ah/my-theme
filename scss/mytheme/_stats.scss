@@ -1,0 +1,266 @@
+// Mytheme Stats Bar
+// Dashboard stat cards inspired by REMUI's edw-stats-wrapper
+// Use as an HTML block on the dashboard with .mytheme-stats-bar wrapper
+// ============================================================
+
+// Stats bar wrapper — horizontal strip of stat cards
+.mytheme-stats-bar {
+    display: flex;
+    gap: $mytheme-spacing-md;
+    padding: $mytheme-spacing-lg;
+    background: $mytheme-white;
+    border-radius: $mytheme-radius-xl;
+    box-shadow: $mytheme-shadow-md;
+    margin-bottom: $mytheme-spacing-lg;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+
+    @include mytheme-mobile() {
+        gap: $mytheme-spacing-sm;
+        padding: $mytheme-spacing-md;
+    }
+}
+
+// Individual stat block
+.mytheme-stat-block {
+    display: flex;
+    align-items: center;
+    gap: $mytheme-spacing-md;
+    flex: 1;
+    min-width: 160px;
+    padding: $mytheme-spacing-md;
+    border-radius: $mytheme-radius-lg;
+    transition: background $mytheme-transition-base;
+
+    &:hover {
+        background: $mytheme-light-bg;
+    }
+
+    // Divider between stats (except last)
+    &:not(:last-child) {
+        border-right: 1px solid $mytheme-light-gray;
+
+        @include mytheme-mobile() {
+            border-right: none;
+            border-bottom: 1px solid $mytheme-light-gray;
+            padding-bottom: $mytheme-spacing-md;
+        }
+    }
+}
+
+// Stat icon container
+.mytheme-stat-block__icon {
+    width: 52px;
+    height: 52px;
+    border-radius: $mytheme-radius-lg;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 22px;
+
+    .icon {
+        margin: 0;
+    }
+
+    &--primary {
+        background: rgba($mytheme-primary, 0.1);
+        color: $mytheme-primary;
+    }
+
+    &--success {
+        background: rgba($mytheme-success, 0.1);
+        color: $mytheme-success;
+    }
+
+    &--warning {
+        background: rgba($mytheme-warning, 0.1);
+        color: $mytheme-warning;
+    }
+
+    &--info {
+        background: rgba($mytheme-info, 0.1);
+        color: $mytheme-info;
+    }
+}
+
+// Stat text area
+.mytheme-stat-block__info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.mytheme-stat-block__value {
+    font-size: 1.625rem;
+    font-weight: $mytheme-font-weight-bold;
+    color: $mytheme-near-black;
+    line-height: 1.2;
+}
+
+.mytheme-stat-block__label {
+    font-size: $mytheme-font-size-sm;
+    color: $mytheme-mid-gray;
+    font-weight: $mytheme-font-weight-medium;
+}
+
+// Compact stat cards grid (for dashboard sidebar blocks)
+.mytheme-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $mytheme-spacing-sm;
+    margin-bottom: $mytheme-spacing-lg;
+}
+
+.mytheme-stat-card {
+    background: $mytheme-white;
+    border: 1px solid $mytheme-light-gray;
+    border-radius: $mytheme-radius-lg;
+    padding: $mytheme-spacing-md;
+    display: flex;
+    flex-direction: column;
+    gap: $mytheme-spacing-xs;
+    box-shadow: $mytheme-shadow-sm;
+
+    &__label {
+        font-size: $mytheme-font-size-sm;
+        color: $mytheme-mid-gray;
+        font-weight: $mytheme-font-weight-medium;
+    }
+
+    &__value {
+        font-size: 1.375rem;
+        font-weight: $mytheme-font-weight-bold;
+        color: $mytheme-near-black;
+    }
+
+    &__icon {
+        font-size: 18px;
+        color: $mytheme-primary;
+        margin-bottom: $mytheme-spacing-xs;
+    }
+}
+
+// Course stats strip on course page (matches REMUI course_stats placement)
+.mytheme-course-stats {
+    display: flex;
+    gap: $mytheme-spacing-md;
+    padding: $mytheme-spacing-md $mytheme-spacing-lg;
+    background: $mytheme-white;
+    border-radius: $mytheme-radius-lg;
+    border: 1px solid $mytheme-light-gray;
+    margin-bottom: $mytheme-spacing-lg;
+    flex-wrap: wrap;
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: $mytheme-spacing-sm;
+        flex: 1;
+        min-width: 120px;
+
+        i,
+        .fa {
+            font-size: 20px;
+            color: $mytheme-primary;
+            width: 24px;
+            text-align: center;
+        }
+    }
+
+    &__value {
+        font-size: $mytheme-font-size-lg;
+        font-weight: $mytheme-font-weight-bold;
+        color: $mytheme-near-black;
+        display: block;
+        line-height: 1;
+    }
+
+    &__label {
+        font-size: $mytheme-font-size-sm;
+        color: $mytheme-mid-gray;
+        display: block;
+    }
+}
+
+// Dashsummary block: exact dashboard summary UI (RemUI-style)
+.block_dashsummary {
+    &.block.card {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+    }
+
+    .card-header {
+        display: none;
+    }
+
+    > .card-body {
+        padding: 0;
+    }
+
+    .mytheme-stats-bar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0;
+        padding: $mytheme-spacing-lg;
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 900px;
+    }
+
+    .mytheme-stat-block {
+        min-width: 0;
+        padding: $mytheme-spacing-md $mytheme-spacing-lg;
+        border-radius: 0;
+
+        &:hover {
+            background: transparent;
+        }
+
+        // Remove generic divider logic for this block.
+        &:not(:last-child) {
+            border-right: 0;
+        }
+
+        // 2x2 grid dividers.
+        &:nth-child(odd) {
+            border-right: 1px solid $mytheme-light-gray;
+        }
+
+        &:nth-child(-n + 2) {
+            border-bottom: 1px solid $mytheme-light-gray;
+        }
+    }
+
+    .mytheme-stat-block__icon {
+        background: transparent;
+        color: $mytheme-near-black;
+        width: 44px;
+        height: 44px;
+    }
+
+    .mytheme-stat-block__value {
+        font-size: 2rem;
+    }
+
+    @include mytheme-mobile() {
+        .mytheme-stats-bar {
+            grid-template-columns: 1fr;
+            max-width: none;
+        }
+
+        .mytheme-stat-block {
+            border-right: 0;
+
+            &:nth-child(-n + 2) {
+                border-bottom: 0;
+            }
+
+            &:not(:last-child) {
+                border-bottom: 1px solid $mytheme-light-gray;
+            }
+        }
+    }
+}

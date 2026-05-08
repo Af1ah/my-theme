@@ -1,0 +1,337 @@
+// Mytheme - Modern Moodle UI Theme
+// Claymorphism + Minimal + Glassmorphism
+// ============================================================
+//
+// Design Philosophy:
+// - Clean, professional LMS interface for colleges/institutions
+// - Soft clay-style cards with gentle shadows
+// - Light glassmorphism ONLY on dropdowns and sidebars
+// - Spacious padding, clear hierarchy
+// - Smooth, subtle transitions
+//
+// ============================================================
+
+// 1. Variables (must load first)
+@import 'mytheme/variables';
+
+// 2. Mixins (reusable patterns)
+@import 'mytheme/mixins';
+
+// 3. Base Styles (typography, layout)
+@import 'mytheme/base';
+
+// 4. Components
+@import 'mytheme/cards';
+@import 'mytheme/buttons';
+@import 'mytheme/forms';
+@import 'mytheme/navigation';
+@import 'mytheme/dropdown';       // Glass effect
+@import 'mytheme/sidebar';        // Glass effect
+@import 'mytheme/course';
+@import 'mytheme/icons';
+@import 'mytheme/stats';            // Dashboard stat cards
+// @import 'mytheme/notifications';  // Disabled: use core notification UI for stability
+
+// 5. Component-specific overrides
+// Additional Moodle component styling
+// ============================================================
+
+// Alerts
+.alert {
+    border-radius: $mytheme-radius-md;
+    border: none;
+    padding: $mytheme-spacing-md;
+
+    &-success {
+        background: rgba($mytheme-success, 0.1);
+        color: darken($mytheme-success, 15%);
+    }
+
+    &-warning {
+        background: rgba($mytheme-warning, 0.1);
+        color: darken($mytheme-warning, 20%);
+    }
+
+    &-danger {
+        background: rgba($mytheme-danger, 0.1);
+        color: darken($mytheme-danger, 10%);
+    }
+
+    &-info {
+        background: rgba($mytheme-info, 0.1);
+        color: darken($mytheme-info, 15%);
+    }
+}
+
+// Badges
+.badge {
+    @include mytheme-badge();
+    font-size: 11px;
+
+    &-primary {
+        background: $mytheme-primary;
+    }
+
+    &-secondary {
+        background: $mytheme-secondary;
+    }
+
+    &-success {
+        background: $mytheme-success;
+    }
+
+    &-danger {
+        background: $mytheme-danger;
+    }
+
+    &-warning {
+        background: $mytheme-warning;
+        color: $mytheme-near-black;
+    }
+
+    &-info {
+        background: $mytheme-info;
+    }
+}
+
+// Modal
+.modal {
+    .modal-content {
+        @include mytheme-clay-card($hover: false);
+        border: none;
+        overflow: hidden;
+    }
+
+    .modal-header {
+        border-bottom: 1px solid $mytheme-light-gray;
+        padding: $mytheme-spacing-lg;
+    }
+
+    .modal-body {
+        padding: $mytheme-spacing-lg;
+    }
+
+    .modal-footer {
+        border-top: 1px solid $mytheme-light-gray;
+        padding: $mytheme-spacing-md $mytheme-spacing-lg;
+    }
+
+    .modal-title {
+        font-size: $mytheme-font-size-lg;
+        font-weight: $mytheme-font-weight-semibold;
+    }
+}
+
+.modal-backdrop {
+    background: rgba($mytheme-near-black, 0.4);
+    backdrop-filter: blur(4px);
+}
+
+// Tabs
+.nav-tabs {
+    border-bottom: 1px solid $mytheme-light-gray;
+
+    .nav-link {
+        border: none;
+        border-bottom: 2px solid transparent;
+        padding: $mytheme-spacing-sm $mytheme-spacing-md;
+        color: $mytheme-dark-gray;
+        font-weight: $mytheme-font-weight-medium;
+        border-radius: 0;
+        margin-bottom: -1px;
+
+        &:hover {
+            border-color: transparent;
+            border-bottom-color: $mytheme-primary-light;
+            color: $mytheme-primary;
+        }
+
+        &.active {
+            color: $mytheme-primary;
+            border-bottom-color: $mytheme-primary;
+            background: transparent;
+        }
+    }
+}
+
+.tab-content {
+    padding: $mytheme-spacing-lg 0;
+}
+
+// Progress Bar
+.progress {
+    height: 8px;
+    background: $mytheme-light-gray;
+    border-radius: $mytheme-radius-full;
+    overflow: hidden;
+
+    .progress-bar {
+        background: $mytheme-primary;
+        border-radius: $mytheme-radius-full;
+        transition: width $mytheme-transition-slow;
+    }
+}
+
+// Pagination
+.pagination {
+    gap: $mytheme-spacing-xs;
+
+    .page-item {
+        .page-link {
+            @include mytheme-flex-center();
+            min-width: 36px;
+            height: 36px;
+            padding: 0 $mytheme-spacing-sm;
+            border: 1px solid $mytheme-light-gray;
+            border-radius: $mytheme-radius-sm;
+            color: $mytheme-dark-gray;
+            font-size: $mytheme-font-size-sm;
+            transition: all $mytheme-transition-fast;
+
+            &:hover {
+                background: $mytheme-light-bg;
+                border-color: $mytheme-mid-gray;
+            }
+        }
+
+        &.active .page-link {
+            background: $mytheme-primary;
+            border-color: $mytheme-primary;
+            color: $mytheme-white;
+        }
+
+        &.disabled .page-link {
+            background: $mytheme-light-bg;
+            color: $mytheme-mid-gray;
+            cursor: not-allowed;
+        }
+    }
+}
+
+// Tooltip
+.tooltip {
+    .tooltip-inner {
+        background: $mytheme-near-black;
+        padding: $mytheme-spacing-sm $mytheme-spacing-md;
+        border-radius: $mytheme-radius-sm;
+        font-size: $mytheme-font-size-sm;
+    }
+
+    .tooltip-arrow::before {
+        border-top-color: $mytheme-near-black;
+    }
+}
+
+// Toast
+.toast {
+    @include mytheme-glass-solid();
+    border-radius: $mytheme-radius-md;
+    border: none;
+
+    .toast-header {
+        background: transparent;
+        border-bottom: 1px solid rgba($mytheme-light-gray, 0.5);
+    }
+}
+
+// Loading Spinner
+.spinner-border,
+.spinner-grow {
+    color: $mytheme-primary;
+}
+
+// Calendar
+.calendar_event_course {
+    background: rgba($mytheme-primary, 0.1);
+}
+
+.calendar_event_site {
+    background: rgba($mytheme-info, 0.1);
+}
+
+.calendar_event_user {
+    background: rgba($mytheme-success, 0.1);
+}
+
+.calendar_event_group {
+    background: rgba($mytheme-warning, 0.1);
+}
+
+// Activity Completion
+.completion-y {
+    color: $mytheme-success;
+}
+
+.completion-n {
+    color: $mytheme-mid-gray;
+}
+
+// Grading
+.gradeitemheader {
+    background: $mytheme-light-bg;
+}
+
+.generaltable .leveleven {
+    background: $mytheme-light-bg;
+}
+
+.generaltable .levellodd {
+    background: $mytheme-white;
+}
+
+// Course listing — already a .card in Moodle, just add spacing.
+.coursebox {
+    margin-bottom: $mytheme-spacing-md;
+}
+
+// Login Page
+body.pagelayout-login {
+    background: linear-gradient(135deg, $mytheme-light-bg 0%, $mytheme-light-gray 100%);
+
+    .login-container {
+        @include mytheme-clay-card($hover: false);
+        padding: $mytheme-spacing-xl;
+        max-width: 420px;
+        margin: $mytheme-spacing-xxl auto;
+    }
+
+    .login-heading {
+        text-align: center;
+        margin-bottom: $mytheme-spacing-lg;
+    }
+
+    .login-form {
+        .form-group {
+            margin-bottom: $mytheme-spacing-md;
+        }
+
+        .btn-primary {
+            width: 100%;
+            margin-top: $mytheme-spacing-md;
+        }
+    }
+}
+
+// Dashboard
+#page-my-index {
+    .block-region {
+        .block {
+            margin-bottom: $mytheme-spacing-lg;
+        }
+    }
+}
+
+// Print styles
+@media print {
+    .navbar,
+    .drawer,
+    .popover-region,
+    #page-footer {
+        display: none;
+    }
+
+    #region-main {
+        box-shadow: none;
+        border: none;
+    }
+}

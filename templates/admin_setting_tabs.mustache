@@ -1,0 +1,40 @@
+{{!
+    @template theme_mytheme/admin_setting_tabs
+
+    Example context (json):
+    {
+        "tabs": [
+         {
+            "name": "tab1",
+            "active": 0,
+            "displayname": "Inactive tab1",
+            "html": "<p>Tab 1 content</p>"
+         },
+         {
+            "name": "tab2",
+            "active": 1,
+            "displayname": "Active tab2",
+            "html": "<p>Tab 2 content</p>"
+         }
+        ]
+    }
+}}
+<ul class="nav nav-tabs mb-3" role="tablist">
+    {{#tabs}}
+        <li class="nav-item">
+            <a href="#{{name}}"
+               class="nav-link {{#active}}active{{/active}}"
+               data-bs-toggle="tab"
+               role="tab"
+               {{#active}}aria-selected="true"{{/active}}
+               {{^active}}aria-selected="false" tabindex="-1"{{/active}}>{{displayname}}</a>
+        </li>
+    {{/tabs}}
+</ul>
+<div class="tab-content">
+    {{#tabs}}
+        <div class="tab-pane {{#active}}active{{/active}}" id="{{name}}" role="tabpanel">
+            {{{html}}}
+        </div>
+    {{/tabs}}
+</div>
